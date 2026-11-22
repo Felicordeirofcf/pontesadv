@@ -260,21 +260,18 @@ footer p+p{margin-top:9px}
 })();
 </script>
 
-<!-- ===== MEDIÇÃO: cole o ID do GA4 e o da conversão do Google Ads =====
-     1) Troque G-XXXXXXXXXX pelo ID de medição do GA4
-     2) Troque AW-000000000/AbCdEfGh pelo rótulo da conversão criada no Google Ads
-     Enquanto os IDs não forem trocados, nada é enviado e o site funciona normalmente. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- Medição: GA4 G-SGTN6T6VTN + conversão Google Ads (clique no WhatsApp) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SGTN6T6VTN"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-gtag('config','G-XXXXXXXXXX');
-gtag('config','AW-000000000');
+gtag('config','G-SGTN6T6VTN');
+gtag('config','AW-18571249053');
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[href*="wa.me"]');
   if(!a) return;
-  gtag('event','conversion',{'send_to':'AW-000000000/AbCdEfGh'});
+  gtag('event','conversion',{'send_to':'AW-18571249053/h0YpCPnsvr0dEJ2Lu5dF'});
   gtag('event','clique_whatsapp',{'origem':location.pathname});
 });
 </script>

@@ -41,15 +41,15 @@ Usar sempre os valores exibidos no painel da Vercel ao adicionar o domínio.
 
 ## Medição
 
-No final de `trabalhista/index.html` e `consumidor/index.html` há um bloco de tracking com placeholders. Antes de ativar qualquer campanha, substituir:
+A medição já está configurada e ativa nas três páginas:
 
-| Placeholder | Onde obter |
+| Item | Valor |
 |---|---|
-| `G-XXXXXXXXXX` | ID de medição do GA4 |
-| `AW-000000000` | ID da conta do Google Ads |
-| `AW-000000000/AbCdEfGh` | ID e rótulo da conversão criada no Google Ads |
-
-Enquanto os placeholders não forem trocados, nada é enviado e as páginas funcionam normalmente.
+| GA4 (ID de medição) | `G-SGTN6T6VTN` |
+| Propriedade GA4 | Amanda Pontes Advocacia |
+| Google Ads (conta) | Pontes Ferreira Cálculos — 967-084-5329 |
+| Conversão | Advocacia - Clique WhatsApp |
+| send_to | `AW-18571249053/h0YpCPnsvr0dEJ2Lu5dF` |
 
 O evento de conversão dispara em qualquer clique em link `wa.me`, nas duas páginas, com o caminho da página como parâmetro de origem.
 
@@ -62,6 +62,5 @@ Ao editar qualquer texto, manter essa regra. O `PLAYBOOK.md` traz na seção 1 o
 ## Pendências
 
 - [ ] Substituir o avatar `AP` por foto profissional nas duas LPs
-- [ ] Trocar os IDs de GA4 e de conversão
 - [ ] Criar o Perfil da Empresa no Google com o endereço da Barra da Tijuca
 - [ ] Verificar o domínio no Google Search Console e enviar o sitemap
