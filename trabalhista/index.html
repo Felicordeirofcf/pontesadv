@@ -142,9 +142,26 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-SGTN6T6VTN');
 gtag('config','AW-18571249053');
+function apRef(){
+  try{
+    var q=new URLSearchParams(location.search),ss=null;
+    try{ss=window.sessionStorage;}catch(e){}
+    ['utm_term','utm_campaign','utm_source','gclid'].forEach(function(k){
+      var v=q.get(k); if(v&&ss){try{ss.setItem('ap_'+k,v);}catch(e){}}
+    });
+    var g=function(k){var v=q.get(k); if(v) return v; try{return ss?ss.getItem('ap_'+k):null;}catch(e){return null;}};
+    var p=location.pathname.replace(/\/index\.html$/,'').replace(/^\/+|\/+$/g,'')||'home';
+    var out=[p, g('gclid')?'ads':(g('utm_source')||'direto')];
+    var t=g('utm_term'); if(t) out.push(t);
+    return out.join(' / ').slice(0,90);
+  }catch(e){return 'home';}
+}
 document.addEventListener('click',function(e){
-  var a=e.target.closest('a[href*="wa.me"]');
+  var t=e.target, a=(t&&t.closest)?t.closest('a[href*="wa.me"]'):null;
   if(!a) return;
+  if(a.href.indexOf('ref%3A')===-1){
+    a.href=a.href+encodeURIComponent('\n\n[ref: '+apRef()+']');
+  }
   gtag('event','conversion',{'send_to':'AW-18571249053/h0YpCPnsvr0dEJ2Lu5dF'});
   gtag('event','clique_whatsapp',{'origem':location.pathname});
 });
@@ -154,7 +171,7 @@ document.addEventListener('click',function(e){
 
 <nav><div class="wrap">
   <div class="logo">Amanda Pontes<span>.</span><small>Advocacia</small></div>
-  <a class="nav-cta" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20trabalhista." rel="nofollow">WhatsApp</a>
+  <a class="nav-cta" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20tive%20um%20problema%20no%20meu%20trabalho%20e%20quero%20saber%20se%20posso%20entrar%20na%20Justi%C3%A7a." rel="nofollow">WhatsApp</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -162,7 +179,7 @@ document.addEventListener('click',function(e){
   <h1>Seu contrato de trabalho, <em>analisado a fundo.</em></h1>
   <p>Atuação em questões de rescisão contratual, verbas não pagas, jornada, reconhecimento de vínculo e condições de trabalho.</p>
   <div class="btns">
-    <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20trabalhista." rel="nofollow">Falar pelo WhatsApp</a>
+    <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20tive%20um%20problema%20no%20meu%20trabalho%20e%20quero%20saber%20se%20posso%20entrar%20na%20Justi%C3%A7a." rel="nofollow">Falar pelo WhatsApp</a>
     <a class="btn btn-s" href="#como-funciona">Como funciona a ação</a>
   </div>
   <div class="meta">
@@ -260,7 +277,7 @@ document.addEventListener('click',function(e){
     <p class="eyebrow">Contato</p>
     <h2>Conte o que aconteceu</h2>
     <p>Atendimento de segunda a sexta. Resposta pelo WhatsApp durante o horário comercial.</p>
-    <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20trabalhista." rel="nofollow">Falar pelo WhatsApp</a>
+    <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20tive%20um%20problema%20no%20meu%20trabalho%20e%20quero%20saber%20se%20posso%20entrar%20na%20Justi%C3%A7a." rel="nofollow">Falar pelo WhatsApp</a>
     <div class="addr">
       <b>Amanda Pontes Advocacia</b>
       Av. João Cabral de Mello Neto, 850 — Bloco 2, Sala 1323<br>
@@ -277,7 +294,7 @@ document.addEventListener('click',function(e){
   <p>As informações aqui prestadas não substituem a análise individual de cada caso.</p>
 </div></footer>
 
-<div class="bar"><a href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20trabalhista." rel="nofollow">Falar pelo WhatsApp</a></div>
+<div class="bar"><a href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20tive%20um%20problema%20no%20meu%20trabalho%20e%20quero%20saber%20se%20posso%20entrar%20na%20Justi%C3%A7a." rel="nofollow">Falar pelo WhatsApp</a></div>
 
 <script>
 (function(){
