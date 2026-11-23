@@ -7,7 +7,7 @@ Site estático, sem build e sem dependências de runtime.
 
 ```
 index.html              hub da marca, leva às duas áreas
-trabalhista/index.html  LP de Direito do Trabalho + calculadora de rescisão
+trabalhista/index.html  LP de Direito do Trabalho (foco em ingressar com ação)
 consumidor/index.html   LP de Direito do Consumidor + verificador de documentos
 vercel.json             cleanUrls e headers de segurança
 robots.txt              aponta para o sitemap

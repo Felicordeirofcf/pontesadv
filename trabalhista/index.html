@@ -79,42 +79,15 @@ section{padding:72px 0}
 .card h3{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;line-height:1.35}
 .card p{color:var(--mut);font-size:14.5px;margin-top:7px;line-height:1.55}
 
-/* ---------- calculadora ---------- */
+/* ---------- seção escura (como funciona) ---------- */
 .calc-sec{background:var(--black);color:#fff}
 .calc-sec .sec-h h2{color:#fff}
 .calc-sec .sec-h p{color:rgba(255,255,255,.6)}
-.calc{background:var(--panel);border:1px solid var(--line-d);border-radius:20px;padding:26px 22px}
-@media(min-width:680px){.calc{padding:34px 32px}}
-.row{display:grid;gap:16px}
-@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr}}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.52);margin-bottom:8px}
-.field input,.field select{width:100%;padding:14px 15px;font-size:16px;font-family:inherit;color:#fff;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.14);border-radius:10px;transition:.18s}
-.field input::placeholder{color:rgba(255,255,255,.3)}
-.field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.08)}
-.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a24a' stroke-width='1.6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
-.field select option{background:#141619;color:#fff}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:15px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:20px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 auto;margin-top:1px}
-.chk span{font-size:14.5px;color:rgba(255,255,255,.8)}
-.go{width:100%;padding:17px;background:var(--gold);color:#0b0c0e;border:0;border-radius:999px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;transition:.2s}
-.go:hover{background:#d8b461}
-.err{display:none;color:#f2a398;font-size:13.5px;margin-top:14px}
-
-#out{display:none;margin-top:28px;padding-top:28px;border-top:1px solid var(--line-d)}
-.line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px}
-.line span:first-child{color:rgba(255,255,255,.72)}
-.line span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px;padding:20px;background:rgba(200,162,74,.1);border:1px solid rgba(200,162,74,.3);border-radius:12px}
-.total span{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
-.total b{font-family:var(--serif);font-size:30px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.note{margin-top:16px;padding:16px 18px;background:rgba(255,255,255,.04);border-left:2px solid var(--gold);border-radius:0 10px 10px 0;font-size:13.5px;color:rgba(255,255,255,.72);line-height:1.55}
-.note b{display:block;color:#fff;font-size:18px;font-variant-numeric:tabular-nums;margin:4px 0 6px;font-weight:600}
-.fine{font-size:12px;color:rgba(255,255,255,.38);margin-top:20px;line-height:1.6}
-.after{margin-top:24px;text-align:center}
-.after p{font-size:14.5px;color:rgba(255,255,255,.62);margin-bottom:14px}
+.calc-sec .card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12)}
+.calc-sec .card:hover{border-color:rgba(200,162,74,.5);background:rgba(255,255,255,.07)}
+.calc-sec .card h3{color:#fff}
+.calc-sec .card p{color:rgba(255,255,255,.65)}
+.calc-sec .btns{justify-content:center}
 
 /* ---------- docs ---------- */
 .docs{display:grid;gap:10px}
@@ -190,7 +163,7 @@ document.addEventListener('click',function(e){
   <p>Atuação em questões de rescisão contratual, verbas não pagas, jornada, reconhecimento de vínculo e condições de trabalho.</p>
   <div class="btns">
     <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20trabalhista." rel="nofollow">Falar pelo WhatsApp</a>
-    <a class="btn btn-s" href="#calculadora">Calcular rescisão</a>
+    <a class="btn btn-s" href="#como-funciona">Como funciona a ação</a>
   </div>
   <div class="meta">
     <div><b>OAB/RJ 241.725</b></div>
@@ -217,45 +190,22 @@ document.addEventListener('click',function(e){
   </div>
 </div></section>
 
-<section class="calc-sec" id="calculadora"><div class="wrap">
+<section class="calc-sec" id="como-funciona"><div class="wrap">
   <div class="sec-h rv">
-    <p class="eyebrow">Ferramenta informativa</p>
-    <h2>Calculadora de verbas rescisórias</h2>
-    <p>Estimativa das parcelas previstas na CLT, calculada apenas com os dados informados. Não substitui a análise dos seus documentos.</p>
+    <p class="eyebrow">Passo a passo</p>
+    <h2>Como funciona uma ação trabalhista</h2>
+    <p>O caminho desde o primeiro contato até a decisão, para você saber o que esperar.</p>
   </div>
-
-  <div class="calc rv">
-    <div class="field">
-      <label for="sal">Último salário mensal bruto</label>
-      <input id="sal" type="text" inputmode="decimal" placeholder="R$ 2.500,00">
-    </div>
-    <div class="row two">
-      <div class="field"><label for="adm">Admissão</label><input id="adm" type="date"></div>
-      <div class="field"><label for="dem">Desligamento</label><input id="dem" type="date"></div>
-    </div>
-    <div class="field">
-      <label for="tipo">Forma do desligamento</label>
-      <select id="tipo">
-        <option value="sjc">Dispensa sem justa causa</option>
-        <option value="pedido">Pedido de demissão</option>
-        <option value="acordo">Acordo — art. 484-A da CLT</option>
-        <option value="jc">Dispensa por justa causa</option>
-      </select>
-    </div>
-    <label class="chk"><input id="fv" type="checkbox"><span>Tenho período de férias já vencido e não gozado</span></label>
-    <button class="go" id="btn" type="button">Calcular estimativa</button>
-    <p class="err" id="err"></p>
-
-    <div id="out">
-      <div id="rows"></div>
-      <div class="total"><span>Total estimado · bruto</span><b id="tot"></b></div>
-      <div class="note" id="note"></div>
-      <p class="fine" id="fine"></p>
-      <div class="after">
-        <p>Quer que esses valores sejam conferidos nos seus documentos?</p>
-        <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20usei%20a%20calculadora%20do%20site%20e%20gostaria%20de%20uma%20an%C3%A1lise%20dos%20meus%20documentos." rel="nofollow">Enviar meu caso pelo WhatsApp</a>
-      </div>
-    </div>
+  <div class="grid">
+    <div class="card rv"><span class="n">01</span><h3>Conversa inicial</h3><p>Você relata o que aconteceu no contrato e no desligamento, por WhatsApp, videochamada ou no escritório.</p></div>
+    <div class="card rv"><span class="n">02</span><h3>Análise dos documentos</h3><p>Carteira de trabalho, holerites, extrato do FGTS e registros de ponto são examinados para identificar o que a CLT prevê no seu caso.</p></div>
+    <div class="card rv"><span class="n">03</span><h3>Contrato de honorários</h3><p>As condições são apresentadas por escrito e explicadas antes de qualquer providência, conforme a tabela da OAB/RJ.</p></div>
+    <div class="card rv"><span class="n">04</span><h3>Ajuizamento</h3><p>A reclamação trabalhista é protocolada na Vara do Trabalho competente, com os pedidos e os fundamentos do caso.</p></div>
+    <div class="card rv"><span class="n">05</span><h3>Audiência</h3><p>Tentativa de conciliação, depoimentos e produção de provas. O acompanhamento é feito do início ao fim.</p></div>
+    <div class="card rv"><span class="n">06</span><h3>Sentença e execução</h3><p>Decidido o processo, passa-se à fase de execução, em que se apura e se cobra o valor reconhecido.</p></div>
+  </div>
+  <div class="btns rv" style="margin-top:28px">
+    <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20quero%20entrar%20com%20uma%20a%C3%A7%C3%A3o%20trabalhista%20e%20gostaria%20de%20uma%20an%C3%A1lise%20do%20meu%20caso." rel="nofollow">Contar meu caso pelo WhatsApp</a>
   </div>
 </div></section>
 
@@ -289,7 +239,6 @@ document.addEventListener('click',function(e){
   <details><summary>Fui dispensado por justa causa. Posso questionar?</summary><p>Sim. A justa causa exige previsão legal no art. 482 da CLT, proporcionalidade e prova pelo empregador, e sua validade pode ser discutida judicialmente.</p></details>
   <details><summary>Preciso comparecer ao escritório?</summary><p>Não necessariamente. O atendimento pode ser feito por videochamada, com envio digital dos documentos.</p></details>
   <details><summary>Como funcionam os honorários?</summary><p>Os honorários são definidos em contrato escrito, apresentado e explicado antes de qualquer providência, observados os parâmetros da tabela da OAB/RJ.</p></details>
-  <details><summary>A calculadora deste site garante os valores apresentados?</summary><p>Não. É ferramenta de caráter informativo, baseada apenas nos dados digitados. O resultado de um caso concreto depende dos documentos, do contrato e da decisão judicial.</p></details>
   </div>
 </div></section>
 
@@ -337,79 +286,6 @@ document.addEventListener('click',function(e){
   },{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay=(Math.min(i,6)*45)+'ms'; io.observe(el); });
 
-  var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
-  var g=function(id){return document.getElementById(id);};
-  function parseSal(s){
-    s=(s||'').trim().replace(/[R$\s]/g,'');
-    if(!s) return NaN;
-    if(s.indexOf(',')>-1) s=s.replace(/\./g,'').replace(',','.');
-    return parseFloat(s);
-  }
-  function periodo(a,b){
-    var meses=(b.getUTCFullYear()-a.getUTCFullYear())*12+(b.getUTCMonth()-a.getUTCMonth());
-    var anc=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+meses,a.getUTCDate()));
-    if(anc>b){meses--;anc=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+meses,a.getUTCDate()));}
-    return {meses:meses,diasRest:Math.round((b-anc)/86400000)};
-  }
-  function avosFerias(a,b){var p=periodo(a,b);var v=p.meses%12;if(p.diasRest>=15)v++;return Math.min(v,12);}
-  function avos13(a,b){
-    var ini=(a.getUTCFullYear()===b.getUTCFullYear())?a:new Date(Date.UTC(b.getUTCFullYear(),0,1));
-    var v=0;
-    for(var m=ini.getUTCMonth();m<=b.getUTCMonth();m++){
-      var d1=(m===ini.getUTCMonth())?ini.getUTCDate():1;
-      var ult=new Date(Date.UTC(b.getUTCFullYear(),m+1,0)).getUTCDate();
-      var d2=(m===b.getUTCMonth())?b.getUTCDate():ult;
-      if((d2-d1+1)>=15) v++;
-    }
-    return v;
-  }
-
-  g('btn').addEventListener('click',function(){
-    var err=g('err'),out=g('out');
-    err.style.display='none'; out.style.display='none';
-    var sal=parseSal(g('sal').value),adm=g('adm').value,dem=g('dem').value,tipo=g('tipo').value,fv=g('fv').checked;
-    if(!sal||sal<=0){err.textContent='Informe o salário mensal bruto.';err.style.display='block';return;}
-    if(!adm||!dem){err.textContent='Informe as datas de admissão e de desligamento.';err.style.display='block';return;}
-    var A=new Date(adm+'T00:00:00Z'),D=new Date(dem+'T00:00:00Z');
-    if(D<=A){err.textContent='O desligamento deve ser posterior à admissão.';err.style.display='block';return;}
-
-    var diario=sal/30,p=periodo(A,D),anos=Math.floor(p.meses/12),itens=[];
-    var dSaldo=D.getUTCDate();
-    itens.push(['Saldo de salário ('+dSaldo+' dia'+(dSaldo>1?'s':'')+')',diario*dSaldo]);
-
-    if(tipo==='sjc'||tipo==='acordo'){
-      var dias=Math.min(30+anos*3,90),av=diario*dias;
-      if(tipo==='acordo') av=av/2;
-      itens.push(['Aviso prévio indenizado ('+dias+' dias'+(tipo==='acordo'?' · 50%':'')+')',av]);
-    }
-    var a13=avos13(A,D);
-    if(tipo!=='jc'&&a13>0) itens.push(['13º salário proporcional ('+a13+'/12)',(sal/12)*a13]);
-    if(fv) itens.push(['Férias vencidas + 1/3',sal+sal/3]);
-    var af=avosFerias(A,D);
-    if(tipo!=='jc'&&af>0){var fp=(sal/12)*af;itens.push(['Férias proporcionais + 1/3 ('+af+'/12)',fp+fp/3]);}
-
-    var tot=itens.reduce(function(s,i){return s+i[1];},0);
-    g('rows').innerHTML=itens.map(function(i){
-      return '<div class="line"><span>'+i[0]+'</span><span>'+brl(i[1])+'</span></div>';
-    }).join('');
-    g('tot').textContent=brl(tot);
-
-    var base=sal*p.meses*0.08,n='';
-    if(tipo==='sjc'){
-      n='Multa de 40% sobre o FGTS, estimada<b>'+brl(base*0.40)+'</b>Calculada sobre depósitos de 8% do salário atual ao longo de '+p.meses+' meses. O valor real depende do extrato do FGTS e da variação salarial no contrato. Na dispensa sem justa causa há também o saque do saldo e, atendidos os requisitos, o seguro-desemprego.';
-    }else if(tipo==='acordo'){
-      n='Multa de 20% sobre o FGTS, estimada<b>'+brl(base*0.20)+'</b>No acordo do art. 484-A da CLT o saque é limitado a 80% do saldo e não há direito ao seguro-desemprego.';
-    }else if(tipo==='pedido'){
-      n='<b style="font-size:15px">Sem multa e sem saque do FGTS</b>No pedido de demissão não há multa de 40% nem liberação do saldo, e o empregador pode descontar o aviso prévio não cumprido.';
-    }else{
-      n='<b style="font-size:15px">Dispensa por justa causa</b>Em regra são devidos apenas o saldo de salário e as férias vencidas com 1/3. A validade da justa causa aplicada pode ser discutida judicialmente.';
-    }
-    g('note').innerHTML=n;
-    g('fine').textContent='Valores brutos e aproximados, de caráter informativo. Sobre o saldo de salário e o 13º incidem descontos de INSS e de imposto de renda, não considerados neste cálculo. Também não foram considerados adicionais, horas extras, comissões, médias variáveis, faltas, benefícios, descontos contratuais nem eventuais multas dos arts. 467 e 477 da CLT. Esta estimativa não constitui consulta jurídica nem garantia de valores.';
-
-    out.style.display='block';
-    out.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
 })();
 </script>
 </body>
