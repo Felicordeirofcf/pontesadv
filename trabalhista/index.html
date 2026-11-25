@@ -79,6 +79,14 @@ section{padding:72px 0}
 .card h3{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;line-height:1.35}
 .card p{color:var(--mut);font-size:14.5px;margin-top:7px;line-height:1.55}
 
+/* ---------- passos e aviso ---------- */
+.passos{background:#faf8f5}
+.grid3{display:grid;gap:14px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.aviso{margin-top:26px;padding:20px 22px;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 12px 12px 0}
+.aviso p{font-size:14.5px;line-height:1.6;color:#4a443a;margin:0}
+#rescisao-indireta .card .n{text-transform:uppercase;letter-spacing:.08em}
+
 /* ---------- seção escura (como funciona) ---------- */
 .calc-sec{background:var(--black);color:#fff}
 .calc-sec .sec-h h2{color:#fff}
@@ -176,8 +184,8 @@ document.addEventListener('click',function(e){
 
 <header class="hero"><div class="wrap">
   <p class="eyebrow">Direito do Trabalho · Rio de Janeiro</p>
-  <h1>Seu contrato de trabalho, <em>analisado a fundo.</em></h1>
-  <p>Atuação em questões de rescisão contratual, verbas não pagas, jornada, reconhecimento de vínculo e condições de trabalho.</p>
+  <h1>Saiu da empresa e ficou <em>algo em aberto?</em></h1>
+  <p><b>Rescisão indireta</b>, verbas rescisórias não pagas, horas extras, reconhecimento de vínculo e trabalho sem registro em carteira. Análise do seu caso com advogada inscrita na OAB/RJ, no Rio de Janeiro.</p>
   <div class="btns">
     <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20tive%20um%20problema%20no%20meu%20trabalho%20e%20quero%20saber%20se%20posso%20entrar%20na%20Justi%C3%A7a." rel="nofollow">Falar pelo WhatsApp</a>
     <a class="btn btn-s" href="#como-funciona">Como funciona a ação</a>
@@ -188,6 +196,41 @@ document.addEventListener('click',function(e){
     <div>Presencial ou <b>videochamada</b></div>
   </div>
 </div></header>
+
+<section class="passos"><div class="wrap">
+  <div class="sec-h rv">
+    <p class="eyebrow">Primeiro contato</p>
+    <h2>O que acontece depois que você escreve</h2>
+    <p>Para você saber no que está se metendo antes de mandar a mensagem.</p>
+  </div>
+  <div class="grid3">
+    <div class="card rv"><span class="n">01</span><h3>Você conta o que houve</h3><p>Pelo WhatsApp, com suas palavras. Não precisa saber termo jurídico nem ter documento em mãos nesse momento.</p></div>
+    <div class="card rv"><span class="n">02</span><h3>A advogada responde</h3><p>Amanda pergunta o que falta para entender o caso e diz quais documentos vai precisar ver.</p></div>
+    <div class="card rv"><span class="n">03</span><h3>Vocês conversam</h3><p>Por videochamada ou no escritório, na Barra da Tijuca. As condições de honorários são apresentadas por escrito antes de qualquer providência.</p></div>
+  </div>
+</div></section>
+
+<section id="rescisao-indireta"><div class="wrap">
+  <div class="sec-h rv">
+    <p class="eyebrow">Art. 483 da CLT</p>
+    <h2>Rescisão indireta</h2>
+    <p>É quando o empregado pede o fim do contrato por falta grave do empregador, e a lei trata como se ele tivesse sido dispensado sem justa causa.</p>
+  </div>
+  <div class="grid">
+    <div class="card rv"><span class="n">a</span><h3>Serviços além da força</h3><p>Exigência de serviços superiores às forças do empregado, defesos por lei, contrários aos bons costumes ou alheios ao contrato.</p></div>
+    <div class="card rv"><span class="n">b</span><h3>Rigor excessivo</h3><p>Tratamento do empregado pelo empregador ou seus superiores com rigor excessivo.</p></div>
+    <div class="card rv"><span class="n">c</span><h3>Perigo manifesto</h3><p>Risco manifesto de mal considerável no ambiente de trabalho.</p></div>
+    <div class="card rv"><span class="n">d</span><h3>Obrigações descumpridas</h3><p>Descumprimento das obrigações do contrato pelo empregador, como salário atrasado e FGTS não depositado.</p></div>
+    <div class="card rv"><span class="n">e</span><h3>Ato lesivo à honra</h3><p>Prática de ato lesivo da honra e boa fama contra o empregado ou pessoas de sua família.</p></div>
+    <div class="card rv"><span class="n">f</span><h3>Ofensa física</h3><p>Ofensa física, salvo em caso de legítima defesa, própria ou de outrem.</p></div>
+  </div>
+  <div class="aviso rv">
+    <p>Reconhecida a rescisão indireta, são devidas as mesmas verbas da dispensa sem justa causa: aviso prévio, 13º e férias proporcionais com 1/3, multa de 40% do FGTS e liberação do saldo. Se o contrato está em curso e a falta é grave, o pedido não impede a saída imediata — isso é analisado caso a caso.</p>
+  </div>
+  <div class="btns rv" style="margin-top:28px">
+    <a class="btn btn-p" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20acho%20que%20meu%20caso%20pode%20ser%20de%20rescis%C3%A3o%20indireta%20e%20gostaria%20de%20uma%20an%C3%A1lise." rel="nofollow">Contar meu caso pelo WhatsApp</a>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <div class="sec-h rv">
