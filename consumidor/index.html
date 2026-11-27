@@ -114,7 +114,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-SGTN6T6VTN');
 gtag('config','AW-18571249053');
-function apRef(){
+function apOrigem(){
   try{
     var q=new URLSearchParams(location.search),ss=null;
     try{ss=window.sessionStorage;}catch(e){}
@@ -123,19 +123,15 @@ function apRef(){
     });
     var g=function(k){var v=q.get(k); if(v) return v; try{return ss?ss.getItem('ap_'+k):null;}catch(e){return null;}};
     var p=location.pathname.replace(/\/index\.html$/,'').replace(/^\/+|\/+$/g,'')||'home';
-    var out=[p, g('gclid')?'ads':(g('utm_source')||'direto')];
-    var t=g('utm_term'); if(t) out.push(t);
-    return out.join(' / ').slice(0,90);
-  }catch(e){return 'home';}
+    return {pagina:p, fonte:g('gclid')?'ads':(g('utm_source')||'direto'), termo:g('utm_term')||'', campanha:g('utm_campaign')||''};
+  }catch(e){return {pagina:'home',fonte:'direto',termo:'',campanha:''};}
 }
 document.addEventListener('click',function(e){
   var t=e.target, a=(t&&t.closest)?t.closest('a[href*="wa.me"]'):null;
   if(!a) return;
-  if(a.href.indexOf('ref%3A')===-1){
-    a.href=a.href+encodeURIComponent('\n\n[ref: '+apRef()+']');
-  }
+  var o=apOrigem();
   gtag('event','conversion',{'send_to':'AW-18571249053/h0YpCPnsvr0dEJ2Lu5dF'});
-  gtag('event','clique_whatsapp',{'origem':location.pathname});
+  gtag('event','clique_whatsapp',{'origem':o.pagina,'fonte':o.fonte,'termo':o.termo,'campanha':o.campanha});
 });
 </script>
 </head>
