@@ -1,0 +1,3 @@
+# A pasta operacao/ é ferramenta interna: fica versionada no Git,
+# mas NUNCA é publicada no site.
+operacao/
