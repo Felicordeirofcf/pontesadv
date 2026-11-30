@@ -52,6 +52,38 @@ Ler os termos de busca toda segunda. Entra como negativa o termo que:
 Sempre com as duas grafias, com e sem acento: negativa ampla não casa
 variantes aproximadas.
 
+## O que a conta compra: intenção, não dúvida (30/11/2026)
+
+Auditoria de termos de pesquisa, 23 a 29/11: 21 cliques pagos, R$ 89,88.
+
+| Grupo de termos | Cliques | Custo | Conversões |
+|---|---|---|---|
+| `advogado trabalhista rio de janeiro` | 3 | R$ 42,19 | **2** |
+| variações de `rescisão indireta` | 9 | R$ 25,37 | 0 |
+| cálculo / décimo / "o que recebe" | 4 | R$ 8,80 | 0 |
+| `pejotização` | 1 | R$ 2,33 | 0 |
+
+As duas únicas conversões do período vieram do único termo em que a
+pessoa procurava **um advogado**. Todo o resto era pergunta jurídica:
+"o que é", "como é", "483 clt", "quanto tempo para receber".
+
+A regra que sai daqui: **o anúncio deve comprar quem procura advogado,
+não quem procura resposta.** Quem procura resposta lê a página, tira a
+dúvida e vai embora — ou, pior, manda mensagem no WhatsApp sem ser
+cliente, consumindo tempo da Amanda.
+
+Sintoma típico no WhatsApp: a pessoa abre com texto próprio ("Boa
+tarde") em vez da mensagem pré-preenchida do site. Isso quase sempre
+quer dizer que ela **não** veio do anúncio.
+
+Negativas adicionadas em 30/11 por causa disso: `483`,
+`decimo terceiro`, `décimo terceiro`, `o que recebe`, `motivos`,
+`salario minimo`, `salário mínimo`.
+
+Decisão em aberto para quarta (03/12), depois de o CPC estabilizar:
+reescrever o foco das palavras-chave na direção de busca por
+profissional, e não por informação.
+
 ## Antes de qualquer deploy
 
 ```
