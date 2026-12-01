@@ -153,6 +153,39 @@ Ressalva: parcela de impressoes conta todas as buscas elegiveis,
 inclusive as de duvida. Subir esse numero nao e vitoria se o que entrar
 for pergunta. O que importa e a parcela nas buscas de contratacao.
 
+## Aplicacao automatica de recomendacoes — estado final 01/12
+
+A pagina fica em Recomendacoes > Configuracoes de aplicacao automatica.
+**Armadilha**: marcar e desmarcar nao salva nada. O botao "Salvar" do
+canto superior direito e o de *filtros da tabela*, nao o das
+configuracoes. As mudancas so persistem quando se sai da pagina e se
+confirma o dialogo "Salvar mudancas nas configuracoes de aplicacao
+automatica?". Sem esse passo tudo volta como estava, e o historico de
+alteracoes nao registra nada.
+
+Ficaram **ligadas** (7), todas alinhadas com a estrategia atual:
+rotacao de anuncios otimizada; melhorar anuncios responsivos de
+pesquisa; remover palavras-chave negativas em conflito; upgrade do
+acompanhamento de conversoes; Maximizar conversoes; Maximizar
+conversoes com CPA desejado; definir um CPA desejado.
+
+Ficaram **desligadas** (12), todas capazes de desfazer o trabalho:
+**Inclusao da Rede de Display** (religava o Display), adicionar novas
+palavras-chave, palavras-chave de correspondencia ampla, segmentacao
+otimizada, remover palavras-chave redundantes, Maximizar cliques,
+parcela de impressoes desejada, Maximizar valor da conversao (duas
+variantes), ROAS desejado, ajustar metas de CPA, ajustar metas de ROAS.
+
+Conferir isso toda semana: o app do celular oferece religar com um
+toque, e nao avisa que a preferencia fica permanente.
+
+## Bloqueador de anuncios no Chrome
+
+O Google Ads avisa "Turn off ad blockers" e, com ele ligado, partes do
+painel ficam em "Carregando nome" e nao abrem. Atrapalhou a leitura das
+configuracoes da campanha em 01/12. Vale desativar o bloqueador para o
+dominio ads.google.com.
+
 ## Antes de qualquer deploy
 
 ```
