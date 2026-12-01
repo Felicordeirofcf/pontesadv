@@ -84,6 +84,75 @@ Decisão em aberto para quarta (03/12), depois de o CPC estabilizar:
 reescrever o foco das palavras-chave na direção de busca por
 profissional, e não por informação.
 
+## Mudancas de 01/12/2026
+
+Dia de reset consciente. Quatro coisas mudaram, de proposito no mesmo
+dia, para que os dias seguintes fiquem limpos para medir.
+
+1. **Recomendacoes autoaplicadas.** O Felipe ligou quatro pelo app do
+   celular as 13h25. Ficaram: CPA desejado de R$ 27 e remover negativas
+   em conflito. Foram desligadas: adicionar novas palavras-chave e
+   adicionar palavras-chave de correspondencia ampla. Ao abrir o painel
+   de aplicacao automatica, 19 das 20 opcoes estavam ligadas, nao 4.
+   **Continua ligada e merece atencao: "Usar a Inclusao da Rede de
+   Display", que pode religar o Display desligado em 28/11.**
+
+2. **Nove negativas procedimentais**, para cortar quem pesquisa o
+   procedimento e nao o profissional: como pedir demissao/demissao,
+   como fazer rescisao/rescisao, como dar entrada, como entrar com,
+   como colocar, quanto tempo demora, posso pedir. Lista foi de 120
+   para 129.
+
+3. **Tres titulos do anuncio de Demissao** trocados para casar com as
+   buscas que convertem e com os casos que a Amanda aceita:
+   - "Entrar com Acao Trabalhista" -> "Advogada Trabalhista RJ"
+   - "Processar a Empresa" -> "Salario Atrasado ou Retido"
+   - "Rescisao Indireta" -> "Assedio Moral no Trabalho"
+
+4. **Ancoras dos sitelinks** corrigidas em /trabalhista (30/11 a noite).
+
+## A regra do tempo verbal (01/12/2026)
+
+Veio da Amanda, e muda o alvo da campanha.
+
+Quem **ainda esta** empregado e quer sair precisa de rescisao indireta:
+acao judicial longa, e no modelo de exito o escritorio financia o tempo
+todo. Quem **ja saiu** e nao recebeu tem acao de cobranca: prova
+documental, bem mais rapida.
+
+Entao o tempo verbal da busca diz em que fase a pessoa esta:
+
+| Queremos (passado) | Nao queremos (presente) |
+|---|---|
+| trabalh**ei** sem carteira | **estou** trabalhando sem carteira |
+| **fui** demitido | **quero** sair do emprego |
+| **nao recebi** a rescisao | como pedir demissao indireta |
+
+**Excecao**: a Amanda aceita casos grandes mesmo de quem ainda esta
+empregado — assedio, salario atrasado e acidente de trabalho. Por isso
+as negativas cortam so as formas procedimentais, que nunca trazem
+cliente, e nenhuma bloqueia busca que mencione esses tres temas.
+
+## Onde a campanha perde (01/12/2026)
+
+Informacoes do leilao, 24 a 30/11, 13 escritorios disputando:
+
+| | Parcela | 1a posicao |
+|---|---|---|
+| clebernaylor.com.br | 17,91% | 25,62% |
+| lopesbahia.com.br | 13,62% | 34,67% |
+| **nos** | **11,72%** | **35,77%** |
+| bragitech.com.br | 11,56% | 21,29% |
+
+O anuncio **ganha quando disputa** — 2a melhor taxa de 1a posicao da
+lista. Ele disputa pouco: 69,73% das impressoes se perdem por
+**classificacao** e so 13,09% por orcamento. Dinheiro nao e o gargalo,
+indice de qualidade e.
+
+Ressalva: parcela de impressoes conta todas as buscas elegiveis,
+inclusive as de duvida. Subir esse numero nao e vitoria se o que entrar
+for pergunta. O que importa e a parcela nas buscas de contratacao.
+
 ## Antes de qualquer deploy
 
 ```
