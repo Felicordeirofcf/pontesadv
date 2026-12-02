@@ -186,6 +186,60 @@ painel ficam em "Carregando nome" e nao abrem. Atrapalhou a leitura das
 configuracoes da campanha em 01/12. Vale desativar o bloqueador para o
 dominio ads.google.com.
 
+## Indice de qualidade — leitura de 02/12/2026
+
+Primeira vez que esse numero foi olhado. Ele confirma tudo que vinha
+sendo deduzido dos termos de pesquisa.
+
+| Palavra-chave | CTR esperada | Pagina | Relevancia | IQ |
+|---|---|---|---|---|
+| advogado trabalhista rio de janeiro | Acima | Acima | Acima | 10/10 |
+| advogada trabalhista rj | Na media | Acima | Acima | 8/10 |
+| trabalhei sem carteira assinada | Na media | Abaixo | Abaixo | 3/10 |
+| rescisao indireta | Abaixo | Abaixo | Acima | 3/10 |
+| pejotizacao | Abaixo | Na media | Abaixo | 3/10 |
+
+As palavras de **contratacao** tem nota alta. As **tematicas** tem nota
+baixa, e sao elas que puxam a media da campanha e travam o leilao.
+
+Ponto em aberto: `trabalho sem carteira assinada` aponta para a pagina
+dedicada /sem-carteira e mesmo assim tem experiencia de pagina abaixo
+da media. A pagina nao esta satisfazendo o Google.
+
+## O acervo esquecido no Grupo de anuncios 1
+
+O grupo esta pausado desde o inicio e guardava **33 palavras-chave**,
+entre elas as de intencao de contratacao e as dos casos grandes que a
+Amanda aceita. Nao era preciso criar nada: estava tudo comprado e
+parado.
+
+Em 02/12 foram copiadas para "Demissao e verbas" as seis que nao
+existiam em nenhum grupo ativo:
+`assedio moral no trabalho advogado`, `demissao gestante estabilidade`,
+`demitido durante atestado`, `nao recebi verbas rescisorias`,
+`processar empresa que me demitiu`, `empresa nao paga hora extra`.
+
+No mesmo dia foram **pausadas** `rescisao indireta` (3/10) e
+`pejotizacao` (3/10) nos grupos ativos: as duas de pior nota, e as duas
+que trazem o perfil errado.
+
+**Risco que exigiu acao antes**: a automacao "Remover palavras-chave
+nao veiculadas" apareceu ligada sozinha e apagaria esse acervo, que por
+definicao nao veicula. Foi desligada primeiro.
+
+## Captacao: o que a publicidade pode e nao pode mirar
+
+Mirar um **setor ou tipo de problema** e segmentacao legitima
+(reciclagem, construcao, atividade insalubre, teleatendimento).
+
+Mirar uma **empresa pelo nome** para alcancar os colegas de um cliente
+e captacao de clientela: vedada pelo art. 7o do Codigo de Etica e pelo
+Provimento 205/2021, que tambem proibe referencia a caso concreto. Alem
+disso o Google Ads barra marca de terceiro no texto do anuncio.
+
+Indicacao espontanea do proprio cliente para colegas e licita. O que
+nao pode e o escritorio ir atras.
+
 ## Antes de qualquer deploy
 
 ```
