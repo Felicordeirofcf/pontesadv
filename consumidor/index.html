@@ -133,6 +133,27 @@ document.addEventListener('click',function(e){
   var o=apOrigem();
   gtag('event','conversion',{'send_to':'AW-18571249053/h0YpCPnsvr0dEJ2Lu5dF'});
   gtag('event','clique_whatsapp',{'origem':o.pagina,'fonte':o.fonte,'termo':o.termo,'campanha':o.campanha});
+
+  // Abre o aplicativo direto, sem passar pela pagina do api.whatsapp.com.
+  // Se o aplicativo nao abrir em 1,2s, segue para o link wa.me original.
+  var destino = a.href, app = null;
+  try{
+    var u = new URL(destino, location.href);
+    var fone = (u.pathname.match(/\d{10,}/) || [null])[0];
+    var txt = u.searchParams.get('text') || '';
+    if(fone){ app = 'whatsapp://send?phone=' + fone + '&text=' + encodeURIComponent(txt); }
+  }catch(err){ app = null; }
+  if(!app) return;
+
+  e.preventDefault();
+  var saiu = false;
+  var aoTrocar = function(){ if(document.visibilityState === 'hidden'){ saiu = true; } };
+  document.addEventListener('visibilitychange', aoTrocar);
+  setTimeout(function(){
+    document.removeEventListener('visibilitychange', aoTrocar);
+    if(!saiu && document.visibilityState === 'visible'){ window.location.href = destino; }
+  }, 1200);
+  window.location.href = app;
 });
 </script>
 </head>
