@@ -240,6 +240,45 @@ disso o Google Ads barra marca de terceiro no texto do anuncio.
 Indicacao espontanea do proprio cliente para colegas e licita. O que
 nao pode e o escritorio ir atras.
 
+## O funil do WhatsApp: 27% viravam conversa (02/12/2026)
+
+Dos 11 toques no botao, so 3 viraram conversa. O teste de um iPhone
+mostrou que o problema nao era interesse, era o caminho. Entre tocar no
+botao e a mensagem chegar havia quatro etapas:
+
+1. A pagina intermediaria do `api.whatsapp.com`, que a pessoa nao espera
+2. O dialogo do iOS, "o site esta tentando abrir outro aplicativo"
+3. Um botao verde grande escrito **Baixar**, o maior elemento da tela,
+   que leva para a App Store
+4. A mensagem que abre na caixa de texto sem ser enviada: ainda e
+   preciso tocar em enviar
+
+### As tres correcoes
+
+**Mensagem mais curta, na voz de quem escreve.** "Ola, tive um problema
+no meu trabalho e quero saber se posso entrar na Justica" virou "Ola,
+preciso de ajuda com um problema no meu trabalho". Texto longo e formal
+nao parece da pessoa, e ela hesita em enviar.
+
+**Aviso abaixo de cada botao**: "Abre o WhatsApp com uma mensagem
+pronta. E so tocar em enviar." Quem sabe o que vem nao desiste na tela
+intermediaria nem no pedido de permissao.
+
+**Link direto pelo esquema `whatsapp://send`**, com o `wa.me` como
+reserva depois de 1,2 segundo caso o aplicativo nao assuma. Isso elimina
+a pagina intermediaria e o botao Baixar. Testado em iPhone: abre direto
+e mais rapido. O dialogo do iOS continua, e e inevitavel.
+
+A conversao dispara antes do desvio, entao a medicao nao muda e da para
+comparar antes e depois.
+
+### Como medir
+
+A taxa de toque para conversa, na coluna `mensagens` dividida por
+`conversoes` do metricas.csv. Linha de base: 27%. O esperado para um
+funil saudavel e de 50% a 80%. Se nao subir em uns 15 a 20 toques, o
+gargalo passa a ser tempo de resposta do outro lado, nao o site.
+
 ## Antes de qualquer deploy
 
 ```
