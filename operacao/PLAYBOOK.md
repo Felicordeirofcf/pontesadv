@@ -293,3 +293,69 @@ python3 operacao/scripts/validar.py
 - Tag de conversão: AW-18571249053 / "Advocacia - Clique WhatsApp", contagem "Uma"
 - GA4: G-SGTN6T6VTN
 - Recarga automática: **desativada** — ligar em R$ 200 quando o saldo cair abaixo de R$ 80
+
+## A parcela de impressoes do mesmo dia mente (04/12/2026)
+
+No dia 02/12 eu li a parcela de impressoes perdida e reportei 0,00% por
+orcamento contra 63,06% por classificacao. No dia 03/12, 4,05% contra
+69,82%. Com base nisso recomendei NAO subir o orcamento, dizendo que o
+gargalo era qualidade e que dinheiro nao compraria nada.
+
+Estava errado. O numero do mesmo dia ainda nao assentou. Consolidado:
+
+- 03/12 fechado: 78,69% perdido por orcamento, 15,31% por classificacao
+- 7 dias (27/11 a 03/12): 74,29% por orcamento, 17,00% por classificacao
+- Parcela conquistada nos 7 dias: menos de 10%
+
+Regra: parcela de impressoes so vale lida com pelo menos um dia de
+atraso. Para decisao de orcamento, usar sempre a janela de 7 dias.
+
+## O dia que acabava as 6 da manha
+
+Em 03/12 a campanha gastou R$ 65,37 inteiramente entre meia-noite e 6h,
+e ficou apagada as outras 18 horas. Tres conversoes, todas de madrugada,
+e o Felipe confirmou que as tres viraram conversa real no WhatsApp.
+
+A leitura errada seria "a madrugada converte, corta o resto". Nos 7 dias
+as 13 conversoes se espalham por quase todas as horas, e as mais baratas
+vieram as 9h (R$ 13,28), 4h (R$ 20,83) e 13h (R$ 21,70). Nao existe
+horario ruim para cortar: existe verba que nao cobre 24 horas, e o lance
+inteligente gastando tudo onde chega primeiro.
+
+## O que o relatorio de termos de pesquisa provou
+
+Pergunta do Felipe antes de investir mais: como ter certeza de que o
+anuncio entrega para quem deveria. Resposta medida, 7 dias:
+
+- "advogado trabalhista rio de janeiro", "advogado trabalhista rj" e
+  "melhor advogado trabalhista do rio de janeiro" consumiram R$ 109 dos
+  R$ 165 e entregaram 5 dos 6,5 contatos
+- Desperdicio claro: cerca de R$ 24, ou 15%
+- O relatorio mostra 20 dos 95 cliques da semana; o Google esconde
+  termos de baixo volume
+
+O relatorio de termos e o instrumento de verificacao depois de cada
+aumento de orcamento. A pergunta e sempre: o dinheiro novo foi para
+termos do tipo "advogado trabalhista" ou do tipo "como fazer para"?
+
+## Mudancas de 04/12/2026
+
+- Negativa "rais" adicionada na campanha. Unico termo claramente errado
+  com dados suficientes: era gente consultando o proprio registro.
+  Nao negativei "como reunir provas", "como fazer para processar" nem
+  os termos de rescisao indireta: um clique cada, dado fino demais, e
+  "como processar uma empresa trabalhando nela" converteu.
+- Orcamento de R$ 52 para R$ 80/dia. Estimativa do proprio Google para
+  esse degrau: +13,7 conversoes por semana.
+- Recarga de R$ 300 via Pix.
+
+Nao mexido de proposito: estrategia de lances (Maximizar conversoes com
+CPA desejado R$ 27), palavras-chave, grupos, anuncios, segmentacao
+geografica. Subir orcamento e adicionar negativa nao reiniciam o
+aprendizado do lance.
+
+O Google recomendava R$ 190/dia prometendo +63,6 conversoes semanais.
+Recusado: a estimativa assume taxa de conversao constante conforme a
+parcela sobe, o que nao acontece, e 63 contatos por semana excedem o
+que a Amanda consegue atender sozinha. Subir em degraus, medindo o
+relatorio de termos a cada degrau.
