@@ -6,12 +6,13 @@ const KEY = process.env.EVO_KEY;
 const INST = process.env.EVO_INSTANCE || 'teste';
 const ABRE = parseInt(process.env.HORA_ABRE || '9', 10);
 const FECHA = parseInt(process.env.HORA_FECHA || '18', 10);
+const ESPERA = parseInt(process.env.ESPERA_SEG || '60', 10) * 1000;
 const DB = '/dados/estado.json';
-const JANELA = 12 * 60 * 60 * 1000;
+const REABRE = 12 * 60 * 60 * 1000;
 
 const SAUDACAO = `Olá! Aqui é o escritório da Dra. Amanda Pontes, advogada trabalhista no Rio de Janeiro — OAB/RJ 241.725.
 
-Para agilizar, me conta:
+Para agilizar seu atendimento, me conta:
 
 • O que aconteceu no seu trabalho
 • Desde quando
@@ -19,11 +20,15 @@ Para agilizar, me conta:
 
 Se tiver carteira de trabalho, contrato ou holerites, pode enviar as fotos por aqui.`;
 
-const AUSENCIA = `Olá! Recebemos sua mensagem no escritório da Dra. Amanda Pontes, advogada trabalhista — OAB/RJ 241.725.
+const FECHA_UTIL = `Recebido, obrigado. Já encaminhei suas informações para a Dra. Amanda — ela analisa e retorna em seguida por aqui.`;
 
-O atendimento é de segunda a sexta, das ${ABRE}h às ${FECHA}h. Retornamos no próximo horário útil.
+const FECHA_FORA = `Recebido, obrigado. Já encaminhei suas informações para a Dra. Amanda.
 
-Para adiantar, já pode escrever o que aconteceu no seu trabalho, desde quando, e se a carteira estava assinada. Se tiver carteira de trabalho, contrato ou holerites, envie as fotos — assim a Dra. Amanda já analisa antes de responder.`;
+Como estamos fora do horário de atendimento, ela analisa e retorna no próximo horário útil — de segunda a sexta, das ${ABRE}h às ${FECHA}h.
+
+Se lembrar de algum detalhe ou documento, pode enviar por aqui enquanto isso.`;
+
+const temporizadores = {};
 
 function ler() {
   try { return JSON.parse(fs.readFileSync(DB, 'utf8')); } catch (e) { return {}; }
@@ -33,17 +38,31 @@ function gravar(d) {
 }
 function horarioUtil(agora) {
   const dia = agora.getDay();
-  const hora = agora.getHours();
-  return dia >= 1 && dia <= 5 && hora >= ABRE && hora < FECHA;
+  return dia >= 1 && dia <= 5 && agora.getHours() >= ABRE && agora.getHours() < FECHA;
 }
 async function enviar(numero, texto) {
-  const r = await fetch(`${API}/message/sendText/${INST}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: KEY },
-    body: JSON.stringify({ number: numero, text: texto })
-  });
-  if (!r.ok) console.error('envio falhou', r.status, await r.text());
-  return r.ok;
+  try {
+    const r = await fetch(`${API}/message/sendText/${INST}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY },
+      body: JSON.stringify({ number: numero, text: texto })
+    });
+    if (!r.ok) console.error('envio falhou', r.status, await r.text());
+    return r.ok;
+  } catch (e) { console.error('envio erro', e.message); return false; }
+}
+
+async function fechar(numero) {
+  delete temporizadores[numero];
+  const estado = ler();
+  const a = estado[numero];
+  if (!a || a.etapa !== 'aguardando') return;
+  const agora = new Date();
+  const ok = await enviar(numero, horarioUtil(agora) ? FECHA_UTIL : FECHA_FORA);
+  if (ok) { a.etapa = 'triado'; a.triadoEm = agora.toISOString(); }
+  estado[numero] = a;
+  gravar(estado);
+  console.log(`[${agora.toISOString()}] ${numero} TRIADO (${a.mensagens.length} msgs) enviado=${ok}`);
 }
 
 const servidor = http.createServer((req, res) => {
@@ -54,36 +73,41 @@ const servidor = http.createServer((req, res) => {
     res.writeHead(200); res.end('ok');
     let evt;
     try { evt = JSON.parse(corpo); } catch (e) { return; }
+    if (evt.event !== 'messages.upsert') return;
     const d = evt.data || {};
     const chave = d.key || {};
     const jid = chave.remoteJid || '';
-    if (evt.event !== 'messages.upsert') return;
     if (chave.fromMe) return;
     if (!jid.endsWith('@s.whatsapp.net')) return;
 
     const numero = jid.split('@')[0];
-    const msg = d.message || {};
-    const texto = msg.conversation || (msg.extendedTextMessage && msg.extendedTextMessage.text) || '[midia]';
+    const m = d.message || {};
+    const texto = m.conversation || (m.extendedTextMessage && m.extendedTextMessage.text) || '[midia ou anexo]';
     const agora = new Date();
 
     const estado = ler();
-    const atual = estado[numero] || { mensagens: [], respondidoEm: 0 };
-    atual.mensagens.push({ em: agora.toISOString(), texto });
-    atual.ultimoContato = agora.toISOString();
+    let a = estado[numero];
+    if (a && a.etapa === 'triado' && (agora.getTime() - new Date(a.triadoEm || 0).getTime()) > REABRE) a = null;
+    if (!a) a = { etapa: 'novo', mensagens: [] };
 
-    const precisaResponder = (agora.getTime() - (atual.respondidoEm || 0)) > JANELA;
-    if (precisaResponder) {
-      const corpoMsg = horarioUtil(agora) ? SAUDACAO : AUSENCIA;
-      const ok = await enviar(numero, corpoMsg);
-      if (ok) atual.respondidoEm = agora.getTime();
-      console.log(`[${agora.toISOString()}] ${numero} respondido=${ok} util=${horarioUtil(agora)}`);
+    a.mensagens.push({ em: agora.toISOString(), texto });
+    a.ultimoContato = agora.toISOString();
+
+    if (a.etapa === 'novo') {
+      const ok = await enviar(numero, SAUDACAO);
+      if (ok) a.etapa = 'aguardando';
+      console.log(`[${agora.toISOString()}] ${numero} SAUDADO enviado=${ok} util=${horarioUtil(agora)}`);
+    } else if (a.etapa === 'aguardando') {
+      if (temporizadores[numero]) clearTimeout(temporizadores[numero]);
+      temporizadores[numero] = setTimeout(() => fechar(numero), ESPERA);
+      console.log(`[${agora.toISOString()}] ${numero} resposta recebida, fechando em ${ESPERA / 1000}s`);
     } else {
-      console.log(`[${agora.toISOString()}] ${numero} ja respondido na janela, so gravando`);
+      console.log(`[${agora.toISOString()}] ${numero} ja triado, so gravando`);
     }
 
-    estado[numero] = atual;
+    estado[numero] = a;
     gravar(estado);
   });
 });
 
-servidor.listen(3000, () => console.log('triagem escutando na 3000'));
+servidor.listen(3000, () => console.log(`triagem na 3000 | horario util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s`));

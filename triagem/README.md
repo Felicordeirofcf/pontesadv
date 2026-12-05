@@ -7,11 +7,19 @@ Sem dependencias: roda direto na imagem node:20-alpine.
 
 ## O que faz
 
-1. Recebe o evento `messages.upsert` da Evolution
-2. Ignora mensagens proprias, grupos e eventos de outro tipo
-3. Se o contato nao foi respondido nas ultimas 12 horas, envia a
-   saudacao (em horario util) ou a mensagem de ausencia (fora dele)
-4. Grava todas as mensagens recebidas em /dados/estado.json
+Conversa de duas etapas, em qualquer horario:
+
+1. Primeiro contato -> envia a saudacao com as tres perguntas da
+   triagem. Isso acontece de dia ou de madrugada, igual.
+2. A pessoa responde -> o servico espera 60 segundos de silencio
+   (para ela terminar de escrever) e so entao fecha.
+3. No fechamento, avisa que encaminhou para a advogada. Em horario
+   util diz que ela retorna em seguida; fora dele, diz que retorna
+   no proximo horario util.
+4. Depois de triado, so grava. Nao responde mais.
+5. Se a mesma pessoa voltar depois de 12 horas, a conversa reabre.
+
+Tudo fica em /dados/estado.json, por numero, com etapa e historico.
 
 ## O que NAO faz, de proposito
 
@@ -27,6 +35,7 @@ e organiza; a analise e sempre humana.
 | EVO_INSTANCE | teste | nome da instancia |
 | HORA_ABRE | 9 | inicio do horario util |
 | HORA_FECHA | 18 | fim do horario util |
+| ESPERA_SEG | 60 | silencio antes de fechar a triagem |
 | TZ | — | usar America/Sao_Paulo |
 
 ## Webhook
