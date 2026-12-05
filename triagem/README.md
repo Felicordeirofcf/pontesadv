@@ -54,9 +54,29 @@ e organiza; a analise e sempre humana.
 | NUM_ADVOGADA | — | numero que recebe o resumo de cada contato |
 | ANTHROPIC_API_KEY | — | opcional; sem ela vai transcricao crua |
 | IA_MODELO | claude-haiku-5-5 | modelo usado no resumo |
+| PAINEL_USUARIO | amanda | usuario do painel |
+| PAINEL_SENHA | — | sem ela o painel fica bloqueado |
+| WEBHOOK_TOKEN | webhook | parte secreta da URL do webhook |
 | TZ | — | usar America/Sao_Paulo |
+
+## Painel
+
+Na porta 3000, protegido por Basic Auth. Lista os contatos do mais
+recente para o mais antigo, com o resumo, a conversa completa e, por
+contato, tres campos que a advogada preenche: data da reuniao, etapa
+e observacao.
+
+Etapas: novo, aguardando, triado, agendado, cliente, descartado.
+
+A agenda e local, gravada no proprio estado.json. Nao sincroniza com
+Google Agenda nem Cal.com - por decisao, nao por limitacao.
+
+`GET /api/dados` devolve tudo em JSON, atras da mesma senha.
 
 ## Webhook
 
 Na Evolution, apontar o webhook da instancia para
-`http://triagem:3000/webhook`, evento `MESSAGES_UPSERT`.
+`http://triagem:3000/webhook/SEU_TOKEN`, evento `MESSAGES_UPSERT`.
+
+O token existe porque a porta 3000 fica publicada. Sem ele, qualquer
+um poderia forjar evento e fazer o servico disparar mensagem.

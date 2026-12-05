@@ -1,5 +1,6 @@
 const http = require('http');
 const fs = require('fs');
+const { pagina } = require('./painel');
 
 const API = process.env.EVO_URL || 'http://evolution-api:8080';
 const KEY = process.env.EVO_KEY;
@@ -12,6 +13,9 @@ const REABRE = 12 * 60 * 60 * 1000;
 const IA_KEY = process.env.ANTHROPIC_API_KEY || '';
 const IA_MODELO = process.env.IA_MODELO || 'claude-haiku-5-5';
 const ADVOGADA = process.env.NUM_ADVOGADA || '';
+const PAINEL_USUARIO = process.env.PAINEL_USUARIO || 'amanda';
+const PAINEL_SENHA = process.env.PAINEL_SENHA || '';
+const WEBHOOK_TOKEN = process.env.WEBHOOK_TOKEN || 'webhook';
 
 const SAUDACAO = `Olá! Aqui é o escritório da Dra. Amanda Pontes, advogada trabalhista no Rio de Janeiro — OAB/RJ 241.725.
 
@@ -120,51 +124,103 @@ async function fechar(numero) {
   gravar(atualizado);
 }
 
-const servidor = http.createServer((req, res) => {
-  if (req.method !== 'POST') { res.writeHead(200); return res.end('triagem ok'); }
-  let corpo = '';
-  req.on('data', (c) => { corpo += c; if (corpo.length > 2e6) req.destroy(); });
-  req.on('end', async () => {
-    res.writeHead(200); res.end('ok');
-    let evt;
-    try { evt = JSON.parse(corpo); } catch (e) { return; }
-    if (evt.event !== 'messages.upsert') return;
-    const d = evt.data || {};
-    const chave = d.key || {};
-    const jid = chave.remoteJid || '';
-    if (chave.fromMe) return;
-    if (!jid.endsWith('@s.whatsapp.net')) return;
+function autorizado(req) {
+  if (!PAINEL_SENHA) return false;
+  const h = req.headers.authorization || '';
+  if (!h.startsWith('Basic ')) return false;
+  const [u, p] = Buffer.from(h.slice(6), 'base64').toString('utf8').split(':');
+  return u === PAINEL_USUARIO && p === PAINEL_SENHA;
+}
 
-    const numero = jid.split('@')[0];
-    const m = d.message || {};
-    const texto = m.conversation || (m.extendedTextMessage && m.extendedTextMessage.text) || '[midia ou anexo]';
-    const agora = new Date();
+function pedirSenha(res) {
+  res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Triagem"', 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Acesso restrito');
+}
 
-    const estado = ler();
-    let a = estado[numero];
-    if (a && a.etapa === 'triado' && (agora.getTime() - new Date(a.triadoEm || 0).getTime()) > REABRE) a = null;
-    if (!a) a = { etapa: 'novo', mensagens: [] };
-
-    a.mensagens.push({ em: agora.toISOString(), texto });
-    a.ultimoContato = agora.toISOString();
-
-    if (a.etapa === 'novo') {
-      const ok = await enviar(numero, SAUDACAO);
-      if (ok) a.etapa = 'aguardando';
-      console.log(`[${agora.toISOString()}] ${numero} SAUDADO enviado=${ok} util=${horarioUtil(agora)}`);
-    } else if (a.etapa === 'aguardando') {
-      if (temporizadores[numero]) clearTimeout(temporizadores[numero]);
-      temporizadores[numero] = setTimeout(() => fechar(numero), ESPERA);
-      console.log(`[${agora.toISOString()}] ${numero} resposta recebida, fechando em ${ESPERA / 1000}s`);
-    } else {
-      console.log(`[${agora.toISOString()}] ${numero} ja triado, so gravando`);
-    }
-
-    estado[numero] = a;
-    gravar(estado);
+function corpoDe(req) {
+  return new Promise((resolve) => {
+    let c = '';
+    req.on('data', (p) => { c += p; if (c.length > 2e6) req.destroy(); });
+    req.on('end', () => resolve(c));
   });
+}
+
+async function tratarEvento(corpo) {
+  let evt;
+  try { evt = JSON.parse(corpo); } catch (e) { return; }
+  if (evt.event !== 'messages.upsert') return;
+  const d = evt.data || {};
+  const chave = d.key || {};
+  const jid = chave.remoteJid || '';
+  if (chave.fromMe) return;
+  if (!jid.endsWith('@s.whatsapp.net')) return;
+
+  const numero = jid.split('@')[0];
+  const m = d.message || {};
+  const texto = m.conversation || (m.extendedTextMessage && m.extendedTextMessage.text) || '[midia ou anexo]';
+  const agora = new Date();
+
+  const estado = ler();
+  let a = estado[numero];
+  if (a && a.etapa === 'triado' && (agora.getTime() - new Date(a.triadoEm || 0).getTime()) > REABRE) a = null;
+  if (!a) a = { etapa: 'novo', mensagens: [] };
+
+  a.mensagens.push({ em: agora.toISOString(), texto });
+  a.ultimoContato = agora.toISOString();
+
+  if (a.etapa === 'novo') {
+    const ok = await enviar(numero, SAUDACAO);
+    if (ok) a.etapa = 'aguardando';
+    console.log(`[${agora.toISOString()}] ${numero} SAUDADO enviado=${ok} util=${horarioUtil(agora)}`);
+  } else if (a.etapa === 'aguardando') {
+    if (temporizadores[numero]) clearTimeout(temporizadores[numero]);
+    temporizadores[numero] = setTimeout(() => fechar(numero), ESPERA);
+    console.log(`[${agora.toISOString()}] ${numero} resposta recebida, fechando em ${ESPERA / 1000}s`);
+  } else {
+    console.log(`[${agora.toISOString()}] ${numero} ja triado (${a.etapa}), so gravando`);
+  }
+
+  estado[numero] = a;
+  gravar(estado);
+}
+
+const servidor = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  const rota = url.pathname;
+
+  if (req.method === 'POST' && rota === `/webhook/${WEBHOOK_TOKEN}`) {
+    const corpo = await corpoDe(req);
+    res.writeHead(200); res.end('ok');
+    tratarEvento(corpo).catch((e) => console.error('evento', e.message));
+    return;
+  }
+
+  if (!autorizado(req)) return pedirSenha(res);
+
+  if (req.method === 'POST' && rota === '/salvar') {
+    const corpo = await corpoDe(req);
+    const f = new URLSearchParams(corpo);
+    const numero = f.get('numero');
+    const estado = ler();
+    if (numero && estado[numero]) {
+      estado[numero].agenda = f.get('agenda') || '';
+      estado[numero].etapa = f.get('etapa') || estado[numero].etapa;
+      estado[numero].obs = f.get('obs') || '';
+      gravar(estado);
+      console.log(`[${new Date().toISOString()}] painel salvou ${numero} etapa=${estado[numero].etapa} agenda=${estado[numero].agenda}`);
+    }
+    res.writeHead(303, { Location: '/' }); return res.end();
+  }
+
+  if (rota === '/api/dados') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify(ler(), null, 1));
+  }
+
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.end(pagina(ler()));
 });
 
 servidor.listen(3000, () => console.log(
-  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'}`
+  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'} | painel=${PAINEL_SENHA ? 'ligado' : 'SEM SENHA, bloqueado'} | webhook=/webhook/${WEBHOOK_TOKEN}`
 ));
