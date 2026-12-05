@@ -19,7 +19,22 @@ Conversa de duas etapas, em qualquer horario:
 4. Depois de triado, so grava. Nao responde mais.
 5. Se a mesma pessoa voltar depois de 12 horas, a conversa reabre.
 
+6. No fechamento, avisa a advogada no WhatsApp dela com o caso ja
+   organizado: nome, empresa, o que houve, desde quando, carteira
+   assinada, se ainda trabalha la, documentos e o que falta perguntar.
+
 Tudo fica em /dados/estado.json, por numero, com etapa e historico.
+
+## O resumo para a advogada
+
+Se ANTHROPIC_API_KEY estiver definida, o resumo e montado por IA no
+formato acima. Sem a chave, o servico manda a transcricao crua - o
+aviso chega do mesmo jeito, so menos organizado.
+
+O prompt proibe deduzir, completar lacuna, opinar se cabe acao e
+estimar valor. Campo nao informado fica "nao informado". O campo
+"ainda trabalha la" existe porque muda a tese: quem esta na empresa
+costuma ser caso de rescisao indireta, quem ja saiu e cobranca.
 
 ## O que NAO faz, de proposito
 
@@ -36,6 +51,9 @@ e organiza; a analise e sempre humana.
 | HORA_ABRE | 9 | inicio do horario util |
 | HORA_FECHA | 18 | fim do horario util |
 | ESPERA_SEG | 60 | silencio antes de fechar a triagem |
+| NUM_ADVOGADA | — | numero que recebe o resumo de cada contato |
+| ANTHROPIC_API_KEY | — | opcional; sem ela vai transcricao crua |
+| IA_MODELO | claude-haiku-5-5 | modelo usado no resumo |
 | TZ | — | usar America/Sao_Paulo |
 
 ## Webhook

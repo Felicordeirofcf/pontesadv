@@ -9,6 +9,9 @@ const FECHA = parseInt(process.env.HORA_FECHA || '18', 10);
 const ESPERA = parseInt(process.env.ESPERA_SEG || '60', 10) * 1000;
 const DB = '/dados/estado.json';
 const REABRE = 12 * 60 * 60 * 1000;
+const IA_KEY = process.env.ANTHROPIC_API_KEY || '';
+const IA_MODELO = process.env.IA_MODELO || 'claude-haiku-5-5';
+const ADVOGADA = process.env.NUM_ADVOGADA || '';
 
 const SAUDACAO = `Olá! Aqui é o escritório da Dra. Amanda Pontes, advogada trabalhista no Rio de Janeiro — OAB/RJ 241.725.
 
@@ -52,6 +55,56 @@ async function enviar(numero, texto) {
   } catch (e) { console.error('envio erro', e.message); return false; }
 }
 
+const INSTRUCAO = `Voce organiza o primeiro contato de um escritorio de advocacia trabalhista para a advogada ler em 20 segundos no celular.
+
+Extraia APENAS o que a pessoa disse. Nunca deduza, nunca complete lacuna, nunca opine se cabe acao, nunca estime valor. Se um campo nao foi informado, escreva "nao informado".
+
+Responda exatamente neste formato, sem nada antes ou depois:
+
+*Nome:* 
+*Empresa:* 
+*O que houve:* (uma ou duas linhas)
+*Desde quando:* 
+*Carteira assinada:* sim / nao / nao informado
+*Ainda trabalha la:* sim / nao / nao informado
+*Documentos enviados:* 
+*Falta perguntar:* (ate tres itens)`;
+
+async function resumir(mensagens) {
+  const conversa = mensagens.map((m) => `- ${m.texto}`).join('\n');
+  if (!IA_KEY) return null;
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': IA_KEY,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify({
+        model: IA_MODELO,
+        max_tokens: 600,
+        system: INSTRUCAO,
+        messages: [{ role: 'user', content: `Mensagens recebidas:\n${conversa}` }]
+      })
+    });
+    if (!r.ok) { console.error('ia falhou', r.status, await r.text()); return null; }
+    const j = await r.json();
+    return (j.content && j.content[0] && j.content[0].text) || null;
+  } catch (e) { console.error('ia erro', e.message); return null; }
+}
+
+async function notificarAdvogada(numero, a) {
+  if (!ADVOGADA) return;
+  const resumo = await resumir(a.mensagens);
+  const corpo = resumo
+    ? `*Novo contato triado*\nWhatsApp: ${numero}\n\n${resumo}`
+    : `*Novo contato triado*\nWhatsApp: ${numero}\n\nTranscricao:\n${a.mensagens.map((m) => `- ${m.texto}`).join('\n')}`;
+  a.resumo = resumo || null;
+  const ok = await enviar(ADVOGADA, corpo);
+  console.log(`[${new Date().toISOString()}] aviso para advogada sobre ${numero} enviado=${ok} ia=${!!resumo}`);
+}
+
 async function fechar(numero) {
   delete temporizadores[numero];
   const estado = ler();
@@ -60,9 +113,11 @@ async function fechar(numero) {
   const agora = new Date();
   const ok = await enviar(numero, horarioUtil(agora) ? FECHA_UTIL : FECHA_FORA);
   if (ok) { a.etapa = 'triado'; a.triadoEm = agora.toISOString(); }
-  estado[numero] = a;
-  gravar(estado);
   console.log(`[${agora.toISOString()}] ${numero} TRIADO (${a.mensagens.length} msgs) enviado=${ok}`);
+  await notificarAdvogada(numero, a);
+  const atualizado = ler();
+  atualizado[numero] = a;
+  gravar(atualizado);
 }
 
 const servidor = http.createServer((req, res) => {
@@ -110,4 +165,6 @@ const servidor = http.createServer((req, res) => {
   });
 });
 
-servidor.listen(3000, () => console.log(`triagem na 3000 | horario util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s`));
+servidor.listen(3000, () => console.log(
+  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'}`
+));
