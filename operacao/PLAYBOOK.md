@@ -359,3 +359,43 @@ Recusado: a estimativa assume taxa de conversao constante conforme a
 parcela sobe, o que nao acontece, e 63 contatos por semana excedem o
 que a Amanda consegue atender sozinha. Subir em degraus, medindo o
 relatorio de termos a cada degrau.
+
+## O aumento para R$ 80 foi revertido em 36 horas (05/12/2026)
+
+Subi o orcamento de R$ 52 para R$ 80 em 04/12 as 11h24, com base em
+74% de perda por orcamento na janela de 7 dias. O argumento estava
+certo no diagnostico e errado no efeito.
+
+O que aconteceu:
+
+| | 03/12 (R$52) | 04/12 (R$80) | 05/12 11h (R$80) |
+| CPC medio | R$ 7,26 | R$ 6,30 | R$ 10,44 |
+| CTR | 14,06% | 9,72% | 5,21% |
+| Contatos | 3 | 1 | 0 |
+| Custo | R$ 65,37 | R$ 88,19 | R$ 52,22 |
+
+E a perda de parcela inverteu. Em 05/12: 7,52% por orcamento contra
+62,41% por classificacao. Antes era o oposto.
+
+A cadeia, como leio: com orcamento solto a campanha entrou em leiloes
+que antes pulava, mais largos e menos relevantes. O anuncio aparece e
+nao e clicado. CTR cai, indice de qualidade cai junto, classificacao
+cai, e o algoritmo passa a pagar mais pelo mesmo clique - inclusive
+nos termos bons.
+
+O relatorio de termos nao mostrou lixo novo: os cliques continuaram
+indo para "advogado trabalhista rio de janeiro", "advogado trabalhista
+rj" e "melhor advogado trabalhista do rio de janeiro", que entregaram
+5 das 7,5 conversoes da janela. O problema nao foi PARA QUEM aparece,
+foi QUANTO CUSTA aparecer.
+
+Revertido para R$ 52/dia em 05/12 as 11h50, a pedido do Felipe.
+
+Ressalva registrada: 05/12 e sabado, e fim de semana encarece clique
+naturalmente. Parte do CPC de R$ 10,44 pode ser isso, nao a mudanca.
+Dois dias nao sao prova.
+
+Regra que fica: aumento de orcamento nao e so comprar mais do mesmo.
+Ele muda QUAL inventario se compra. Medir CTR e CPC nos dois dias
+seguintes a qualquer aumento, e reverter rapido se cairem juntos -
+indice de qualidade e caro de recuperar e barato de proteger.
