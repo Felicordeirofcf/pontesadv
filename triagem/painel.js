@@ -1,5 +1,5 @@
-const ETAPAS = ['novo', 'aguardando', 'triado', 'agendado', 'cliente', 'descartado'];
-const ROTULO = { novo: 'Novo', aguardando: 'Aguardando', triado: 'Triado', agendado: 'Agendado', cliente: 'Cliente', descartado: 'Descartado' };
+const ETAPAS = ['novo', 'aguardando', 'triado', 'agendado', 'cliente', 'descartado', 'ignorado'];
+const ROTULO = { novo: 'Novo', aguardando: 'Aguardando', triado: 'Triado', agendado: 'Agendado', cliente: 'Cliente', descartado: 'Descartado', ignorado: 'Ignorado' };
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -85,7 +85,10 @@ function cartao(numero, a) {
 }
 
 function pagina(estado) {
-  const nums = Object.keys(estado).sort((x, y) => String(estado[y].ultimoContato || '').localeCompare(String(estado[x].ultimoContato || '')));
+  const ordem = (x, y) => String(estado[y].ultimoContato || '').localeCompare(String(estado[x].ultimoContato || ''));
+  const todos = Object.keys(estado).sort(ordem);
+  const nums = todos.filter((k) => estado[k].etapa !== 'ignorado');
+  const ignorados = todos.filter((k) => estado[k].etapa === 'ignorado');
   const n = (f) => nums.filter(f).length;
   const hoje = new Date().toLocaleDateString('sv', { timeZone: 'America/Sao_Paulo' });
   const kpis = [
@@ -98,6 +101,10 @@ function pagina(estado) {
   const corpo = nums.length
     ? nums.map((k) => cartao(k, estado[k])).join('')
     : `<div class="vazio"><p>Nenhum contato ainda.</p><p class="menor">Assim que alguém mandar mensagem no WhatsApp, o caso aparece aqui triado.</p></div>`;
+
+  const bloqueados = ignorados.length
+    ? `<details class="ignorados"><summary>${ignorados.length} mensagem(ns) ignorada(s) — não vieram do anúncio</summary>${ignorados.map((k) => cartao(k, estado[k])).join('')}</details>`
+    : '';
 
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -117,6 +124,8 @@ body{background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMac
 .kpi span{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 .kpi.ok b{color:var(--ac)}
 .kpi.hoje b{color:var(--az)}
+.ignorados{margin-top:28px;border-top:1px solid var(--bor);padding-top:16px}
+.ignorados>summary{color:var(--dim);font-size:13px;cursor:pointer;margin-bottom:12px}
 .card{background:var(--sup);border:1px solid var(--bor);border-radius:14px;padding:16px;margin-bottom:12px}
 .topo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .av{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#2b3240,#1b2029);display:grid;place-items:center;font-weight:650;color:var(--dim);flex:none}
@@ -159,6 +168,7 @@ details[open] summary::before{content:"▾ "}
 <div class="cab"><h1>Triagem</h1><span>Amanda Pontes Advocacia · ${quando(new Date().toISOString(), true)}</span></div>
 <div class="kpis">${kpis}</div>
 ${corpo}
+${bloqueados}
 </div></body></html>`;
 }
 

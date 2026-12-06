@@ -35,6 +35,38 @@ Como estamos fora do horário de atendimento, ela analisa e retorna no próximo 
 
 Se lembrar de algum detalhe ou documento, pode enviar por aqui enquanto isso.`;
 
+// --- Porteiro: so atende quem chegou pelo anuncio -------------------------
+// Todo link de WhatsApp do site leva um texto pronto no ?text=. Esse texto e
+// a assinatura do lead. Quem escreve sem ela e conversa particular e nao
+// recebe resposta automatica nenhuma - fica so registrado como "ignorado".
+function normalizar(t) {
+  return (t || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const MARCADORES = [
+  'preciso de ajuda com um problema no meu trabalho',
+  'trabalhei sem carteira assinada e preciso de ajuda',
+  'acho que meu caso pode ser de rescisao indireta',
+  'quero entrar com uma acao trabalhista',
+  'tive um problema com uma empresa e preciso de ajuda',
+  'minha situacao e:',
+].concat(
+  (process.env.MARCADORES_EXTRA || '')
+    .split('|')
+    .map(normalizar)
+    .filter(Boolean)
+);
+
+function veioDoAnuncio(texto) {
+  const t = normalizar(texto);
+  return MARCADORES.some((m) => t.includes(m));
+}
+
 const temporizadores = {};
 
 function ler() {
@@ -167,6 +199,19 @@ async function tratarEvento(corpo) {
 
   a.mensagens.push({ em: agora.toISOString(), texto });
   a.ultimoContato = agora.toISOString();
+
+  // Porteiro. So vale na entrada: quem ja e lead segue conversando normal.
+  const daPorta = a.etapa === 'novo' || a.etapa === 'ignorado';
+  if (daPorta) {
+    if (!veioDoAnuncio(texto)) {
+      a.etapa = 'ignorado';
+      estado[numero] = a;
+      gravar(estado);
+      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (sem marcador do anuncio)`);
+      return;
+    }
+    a.etapa = 'novo';
+  }
 
   if (a.etapa === 'novo') {
     const ok = await enviar(numero, SAUDACAO);
