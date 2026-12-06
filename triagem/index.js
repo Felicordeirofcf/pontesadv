@@ -126,7 +126,12 @@ async function resumir(mensagens) {
     });
     if (!r.ok) { console.error('ia falhou', r.status, await r.text()); return null; }
     const j = await r.json();
-    return (j.content && j.content[0] && j.content[0].text) || null;
+    // A resposta pode vir com um bloco de "thinking" antes do texto.
+    // Pegar content[0] cego devolvia vazio e o aviso saia sem resumo.
+    const bloco = (j.content || []).find((c) => c && c.type === 'text');
+    const texto = bloco && bloco.text && bloco.text.trim();
+    if (!texto) { console.error('ia sem texto', JSON.stringify((j.content || []).map((c) => c && c.type))); return null; }
+    return texto;
   } catch (e) { console.error('ia erro', e.message); return null; }
 }
 
