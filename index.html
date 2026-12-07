@@ -37,6 +37,11 @@ border-radius:16px;padding:26px 22px;transition:.22s}
 .opt h2{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:-.02em}
 .opt p{color:rgba(255,255,255,.58);font-size:14.5px;margin-top:9px;line-height:1.5}
 .opt .go{display:inline-flex;align-items:center;gap:7px;margin-top:16px;color:var(--gold);font-size:13.5px;font-weight:600}
+.cta-wa{margin-top:34px}
+.btn-wa{display:inline-block;background:var(--gold);color:#0b0c0e;text-decoration:none;font-weight:600;font-size:15px;
+padding:15px 26px;border-radius:12px;transition:.2s}
+.btn-wa:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.wa-dica{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.42)}
 .foot{margin-top:46px;padding-top:26px;border-top:1px solid var(--line-d);font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.75}
 .foot b{display:block;color:#fff;font-weight:500;margin-bottom:5px}
 .foot a{color:var(--gold);text-decoration:none}
@@ -48,6 +53,27 @@ window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-SGTN6T6VTN');
+gtag('config','AW-18571249053');
+function apOrigem(){
+  try{
+    var q=new URLSearchParams(location.search),ss=null;
+    try{ss=window.sessionStorage;}catch(e){}
+    ['utm_term','utm_campaign','utm_source','gclid'].forEach(function(k){
+      var v=q.get(k); if(v&&ss){try{ss.setItem('ap_'+k,v);}catch(e){}}
+    });
+    var g=function(k){var v=q.get(k); if(v) return v; try{return ss?ss.getItem('ap_'+k):null;}catch(e){return null;}};
+    var p=location.pathname.replace(/\/index\.html$/,'').replace(/^\/+|\/+$/g,'')||'home';
+    return {pagina:p, fonte:g('gclid')?'ads':(g('utm_source')||'direto'), termo:g('utm_term')||'', campanha:g('utm_campaign')||''};
+  }catch(e){return {pagina:'home',fonte:'direto',termo:'',campanha:''};}
+}
+document.addEventListener('click',function(e){
+  var t=e.target, a=(t&&t.closest)?t.closest('a[href*="wa.me"]'):null;
+  if(!a) return;
+  var o=apOrigem();
+  gtag('event','conversion',{'send_to':'AW-18571249053/h0YpCPnsvr0dEJ2Lu5dF'});
+  gtag('event','clique_whatsapp',{'origem':o.pagina,'fonte':o.fonte,'termo':o.termo,'campanha':o.campanha});
+  // O link wa.me segue normalmente: o navegador e o celular cuidam de abrir o app.
+});
 </script>
 </head>
 <body>
@@ -69,11 +95,16 @@ gtag('config','G-SGTN6T6VTN');
     </a>
   </div>
 
+  <div class="cta-wa">
+    <a class="btn-wa" href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20um%20problema%20no%20meu%20trabalho." rel="nofollow">Falar pelo WhatsApp</a>
+    <p class="wa-dica">Abre o WhatsApp com uma mensagem pronta. É só tocar em enviar.</p>
+  </div>
+
   <div class="foot">
     <b>Amanda Pontes Pereira — OAB/RJ nº 241.725</b>
     Pós-graduada em Direito do Trabalho e em Direito Civil<br>
     Av. João Cabral de Mello Neto, 850 — Bl. 2, Sala 1323 — Barra da Tijuca, Rio de Janeiro/RJ<br>
-    (21) 99115-9686 · <a href="mailto:amanda.pontespereira@gmail.com">amanda.pontespereira@gmail.com</a>
+    <a href="https://wa.me/5521991159686?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20um%20problema%20no%20meu%20trabalho." rel="nofollow">(21) 99115-9686</a> · <a href="mailto:amanda.pontespereira@gmail.com">amanda.pontespereira@gmail.com</a>
     <p style="margin:10px 0 0"><a href="/artigos" style="color:inherit">Artigos</a></p>
     <p class="leg">Conteúdo de caráter meramente informativo, nos termos do Código de Ética e Disciplina da OAB e do Provimento nº 205/2021 do Conselho Federal da OAB. Esta página não constitui oferta de serviços com promessa de resultado nem consulta jurídica.</p>
   </div>
