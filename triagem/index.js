@@ -54,6 +54,7 @@ const MARCADORES = [
   'acho que meu caso pode ser de rescisao indireta',
   'quero entrar com uma acao trabalhista',
   'tive um problema com uma empresa e preciso de ajuda',
+  'fui demitido e nao recebi',
   'minha situacao e:',
 ].concat(
   (process.env.MARCADORES_EXTRA || '')
