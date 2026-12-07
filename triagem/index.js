@@ -62,6 +62,18 @@ const MARCADORES = [
     .filter(Boolean)
 );
 
+const CONHECIDOS_ARQ = '/dados/conhecidos.json';
+let CONHECIDOS = new Set();
+function carregarConhecidos() {
+  try {
+    CONHECIDOS = new Set(JSON.parse(fs.readFileSync(CONHECIDOS_ARQ, 'utf8')).map(String));
+  } catch (e) {
+    CONHECIDOS = new Set();
+  }
+  return CONHECIDOS.size;
+}
+carregarConhecidos();
+
 function veioDoAnuncio(texto) {
   const t = normalizar(texto);
   return MARCADORES.some((m) => t.includes(m));
@@ -206,13 +218,29 @@ async function tratarEvento(corpo) {
   a.ultimoContato = agora.toISOString();
 
   // Porteiro. So vale na entrada: quem ja e lead segue conversando normal.
+  //
+  // A regra e por numero, nao por texto: quem a advogada ja conhecia antes do
+  // robo nao recebe nada; qualquer numero novo e tratado como lead, tenha ou
+  // nao o texto pronto do anuncio. Um lead que escreve com as proprias
+  // palavras deixou de se perder.
+  //
+  // O texto do anuncio continua valendo como passe livre: se um conhecido
+  // clicar no anuncio, ele entra na triagem mesmo estando na lista.
+  //
+  // Se a lista de conhecidos nao carregou, volta para a regra antiga (so o
+  // texto do anuncio entra). Sem isso, uma lista vazia faria o robo saudar
+  // familia e clientes antigos.
   const daPorta = a.etapa === 'novo' || a.etapa === 'ignorado';
   if (daPorta) {
-    if (!veioDoAnuncio(texto)) {
+    const doAnuncio = veioDoAnuncio(texto);
+    const semLista = CONHECIDOS.size === 0;
+    const bloqueado = doAnuncio ? false : (semLista || CONHECIDOS.has(numero));
+    if (bloqueado) {
       a.etapa = 'ignorado';
       estado[numero] = a;
       gravar(estado);
-      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (sem marcador do anuncio)`);
+      const motivo = semLista ? 'sem lista de conhecidos, so texto do anuncio entra' : 'numero ja conhecido';
+      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (${motivo})`);
       return;
     }
     a.etapa = 'novo';
@@ -272,5 +300,5 @@ const servidor = http.createServer(async (req, res) => {
 });
 
 servidor.listen(3000, () => console.log(
-  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'} | painel=${PAINEL_SENHA ? 'ligado' : 'SEM SENHA, bloqueado'} | webhook=/webhook/${WEBHOOK_TOKEN}`
+  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'} | painel=${PAINEL_SENHA ? 'ligado' : 'SEM SENHA, bloqueado'} | webhook=/webhook/${WEBHOOK_TOKEN} | conhecidos=${CONHECIDOS.size || 'SEM LISTA (so texto do anuncio entra)'}`
 ));
