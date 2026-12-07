@@ -62,18 +62,6 @@ const MARCADORES = [
     .filter(Boolean)
 );
 
-const CONHECIDOS_ARQ = '/dados/conhecidos.json';
-let CONHECIDOS = new Set();
-function carregarConhecidos() {
-  try {
-    CONHECIDOS = new Set(JSON.parse(fs.readFileSync(CONHECIDOS_ARQ, 'utf8')).map(String));
-  } catch (e) {
-    CONHECIDOS = new Set();
-  }
-  return CONHECIDOS.size;
-}
-carregarConhecidos();
-
 function veioDoAnuncio(texto) {
   const t = normalizar(texto);
   return MARCADORES.some((m) => t.includes(m));
@@ -219,22 +207,27 @@ async function tratarEvento(corpo) {
 
   // Porteiro. So vale na entrada: quem ja e lead segue conversando normal.
   //
-  // Uma regra so: se ja existe conversa com esse numero, o robo nao fala.
-  // A lista em /dados/conhecidos.json e o retrato das conversas que a
-  // advogada ja tinha quando o robo entrou. Numero que nao esta la e
-  // alguem que nunca falou com ela: esse recebe a saudacao, escrevendo
-  // com o texto do anuncio ou com as proprias palavras.
+  // Uma regra so, e por conteudo exato: a mensagem precisa trazer um dos
+  // textos prontos dos links do site. Quem nao traz nao recebe nada.
   //
-  // Se a lista nao carregar, o robo nao fala com ninguem. E melhor perder
-  // um lead do que mandar robo para a agenda inteira.
+  // Essa regra e menos generosa do que parece - um lead que apaga o texto
+  // e escreve do proprio jeito se perde. Mas e a unica que NAO pode falar
+  // com cliente antigo por engano, e esse foi o erro que custou caro:
+  // tentamos decidir por "ja existe conversa" e descobrimos que o WhatsApp
+  // guarda metade das conversas sob @lid, um identificador que nao bate
+  // com o numero que chega no webhook. O mesmo cliente aparece como duas
+  // pessoas diferentes, e nenhuma lista de numeros resolve isso.
+  //
+  // Enquanto nao houver um jeito confiavel de reconhecer quem ja e
+  // cliente, o texto do anuncio e o unico sinal que nao erra para o lado
+  // de incomodar quem nao deveria ser incomodado.
   const daPorta = a.etapa === 'novo' || a.etapa === 'ignorado';
   if (daPorta) {
-    if (CONHECIDOS.size === 0 || CONHECIDOS.has(numero)) {
+    if (!veioDoAnuncio(texto)) {
       a.etapa = 'ignorado';
       estado[numero] = a;
       gravar(estado);
-      const motivo = CONHECIDOS.size === 0 ? 'lista de conversas nao carregou' : 'ja existe conversa';
-      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (${motivo})`);
+      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (sem o texto do anuncio)`);
       return;
     }
     a.etapa = 'novo';
@@ -294,5 +287,5 @@ const servidor = http.createServer(async (req, res) => {
 });
 
 servidor.listen(3000, () => console.log(
-  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'} | painel=${PAINEL_SENHA ? 'ligado' : 'SEM SENHA, bloqueado'} | webhook=/webhook/${WEBHOOK_TOKEN} | conhecidos=${CONHECIDOS.size || 'SEM LISTA (so texto do anuncio entra)'}`
+  `triagem na 3000 | util ${ABRE}h-${FECHA}h | espera ${ESPERA / 1000}s | ia=${IA_KEY ? IA_MODELO : 'desligada'} | advogada=${ADVOGADA || 'nao definida'} | painel=${PAINEL_SENHA ? 'ligado' : 'SEM SENHA, bloqueado'} | webhook=/webhook/${WEBHOOK_TOKEN} | porta=texto do anuncio`
 ));
