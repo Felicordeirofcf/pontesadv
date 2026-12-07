@@ -147,44 +147,6 @@ async function resumir(mensagens) {
   } catch (e) { console.error('ia erro', e.message); return null; }
 }
 
-const PORTA_INSTRUCAO = `Voce decide se uma mensagem recebida no WhatsApp de um escritorio de advocacia trabalhista e de alguem procurando advogado.
-
-Responda com UMA palavra, nada mais:
-
-LEAD - a pessoa descreve um problema de trabalho ou de consumo, fala de demissao, salario, verbas, carteira, horas extras, empresa, processo, direitos ou valores a receber, ou pede ajuda juridica
-PESSOAL - conversa particular, recado entre conhecidos, assunto que nao e juridico, mensagem automatica de empresa
-INDEFINIDO - so cumprimento, so emoji, so midia, ou curto demais para decidir
-
-Na duvida entre LEAD e PESSOAL, responda INDEFINIDO.`;
-
-// Decide a porta quando o numero nao e conhecido e a mensagem nao traz o
-// texto do anuncio. A lista de conhecidos cobre so um terco da agenda
-// (o resto do WhatsApp esconde atras de @lid), entao quem decide e o
-// conteudo, nao o cadastro.
-async function classificarPorta(mensagens) {
-  if (!IA_KEY) return 'INDEFINIDO';
-  const conversa = mensagens.map((m) => `- ${m.texto}`).join('\n');
-  try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': IA_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({
-        model: IA_MODELO,
-        max_tokens: 300,
-        system: PORTA_INSTRUCAO,
-        messages: [{ role: 'user', content: `Mensagens recebidas:\n${conversa}` }]
-      })
-    });
-    if (!r.ok) { console.error('porta ia falhou', r.status); return 'INDEFINIDO'; }
-    const j = await r.json();
-    const bloco = (j.content || []).find((c) => c && c.type === 'text');
-    const t = String((bloco && bloco.text) || '').toUpperCase();
-    if (t.includes('LEAD')) return 'LEAD';
-    if (t.includes('PESSOAL')) return 'PESSOAL';
-    return 'INDEFINIDO';
-  } catch (e) { console.error('porta ia erro', e.message); return 'INDEFINIDO'; }
-}
-
 async function notificarAdvogada(numero, a) {
   if (!ADVOGADA) return;
   const resumo = await resumir(a.mensagens);
@@ -257,49 +219,25 @@ async function tratarEvento(corpo) {
 
   // Porteiro. So vale na entrada: quem ja e lead segue conversando normal.
   //
-  // Tres caminhos, nesta ordem:
-  //   1. texto pronto do anuncio  -> entra sempre, e passe livre
-  //   2. numero que a advogada ja conhecia -> nao recebe nada
-  //   3. numero desconhecido -> a IA le o que a pessoa escreveu e decide
+  // Uma regra so: se ja existe conversa com esse numero, o robo nao fala.
+  // A lista em /dados/conhecidos.json e o retrato das conversas que a
+  // advogada ja tinha quando o robo entrou. Numero que nao esta la e
+  // alguem que nunca falou com ela: esse recebe a saudacao, escrevendo
+  // com o texto do anuncio ou com as proprias palavras.
   //
-  // O passo 3 existe porque a lista de conhecidos cobre so 971 dos 3.067
-  // contatos: o WhatsApp esconde o telefone dos outros atras de @lid. Sem
-  // ele, ou a gente perde lead que escreve com as proprias palavras, ou
-  // manda robo para a familia inteira. Lendo o conteudo, nenhum dos dois.
-  //
-  // INDEFINIDO ("oi bom dia", um emoji, uma foto) nao responde e nao fecha
-  // a porta: fica guardado como ignorado e a proxima mensagem reavalia com
-  // a conversa inteira. Foi assim que um lead real se perdeu - cumprimentou
-  // num dia e so explicou o caso no outro.
+  // Se a lista nao carregar, o robo nao fala com ninguem. E melhor perder
+  // um lead do que mandar robo para a agenda inteira.
   const daPorta = a.etapa === 'novo' || a.etapa === 'ignorado';
   if (daPorta) {
-    if (veioDoAnuncio(texto)) {
-      a.etapa = 'novo';
-    } else if (CONHECIDOS.has(numero)) {
+    if (CONHECIDOS.size === 0 || CONHECIDOS.has(numero)) {
       a.etapa = 'ignorado';
       estado[numero] = a;
       gravar(estado);
-      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (numero ja conhecido)`);
+      const motivo = CONHECIDOS.size === 0 ? 'lista de conversas nao carregou' : 'ja existe conversa';
+      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (${motivo})`);
       return;
-    } else if ((a.pessoal || 0) >= 2) {
-      a.etapa = 'ignorado';
-      estado[numero] = a;
-      gravar(estado);
-      console.log(`[${agora.toISOString()}] ${numero} IGNORADO (ja classificado como pessoal)`);
-      return;
-    } else {
-      const veredito = await classificarPorta(a.mensagens);
-      if (veredito !== 'LEAD') {
-        if (veredito === 'PESSOAL') a.pessoal = (a.pessoal || 0) + 1;
-        a.etapa = 'ignorado';
-        estado[numero] = a;
-        gravar(estado);
-        console.log(`[${agora.toISOString()}] ${numero} SEM RESPOSTA (${veredito}, ${a.mensagens.length} msgs)`);
-        return;
-      }
-      console.log(`[${agora.toISOString()}] ${numero} ENTROU PELA IA (desconhecido, conteudo de caso)`);
-      a.etapa = 'novo';
     }
+    a.etapa = 'novo';
   }
 
   if (a.etapa === 'novo') {
