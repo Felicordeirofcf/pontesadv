@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiscal · Amanda Pontes Advocacia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c0e">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0e;--sup:#121418;--bor:rgba(255,255,255,.10);--dim:rgba(255,255,255,.55);
+--ok:#4ade80;--ruim:#f87171;--av:#fbbf24;--gold:#c8a24a;
+--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:var(--sans);font-size:15px;line-height:1.6;
+-webkit-font-smoothing:antialiased;padding:28px 18px 64px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:14px;margin-top:6px}
+.veredito{margin:26px 0;padding:20px 22px;border-radius:14px;border:1px solid var(--bor);background:var(--sup);
+display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.selo{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.selo.ok{background:rgba(74,222,128,.14);color:var(--ok)}
+.selo.ruim{background:rgba(248,113,113,.14);color:var(--ruim)}
+.selo.rodando{background:rgba(251,191,36,.14);color:var(--av)}
+.veredito b{font-size:17px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--sup);border:1px solid var(--bor);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.kpi span{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:30px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+padding:8px 10px;border-bottom:1px solid var(--bor)}
+td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+td.pg{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:rgba(74,222,128,.14);color:var(--ok)}
+.tag.ruim{background:rgba(248,113,113,.14);color:var(--ruim)}
+.prob{color:var(--ruim);font-size:13px}
+ul.lista{list-style:none;margin-top:8px}
+ul.lista li{padding:9px 12px;border-left:2px solid var(--ruim);background:rgba(248,113,113,.06);
+border-radius:0 8px 8px 0;margin-bottom:7px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{font-size:12px;color:var(--dim);background:var(--sup);border:1px solid var(--bor);
+border-radius:999px;padding:5px 11px}
+.nota{color:var(--dim);font-size:13px;margin-top:10px;max-width:68ch}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer;
+border:1px solid var(--bor);background:var(--sup);color:#fff;transition:.18s}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+.rodape{margin-top:40px;padding-top:20px;border-top:1px solid var(--bor);color:var(--dim);font-size:12.5px}
+code{font-family:ui-monospace,Menlo,monospace;background:var(--sup);padding:2px 6px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fiscal</h1>
+  <p class="sub">Verificação do site de captação · <span id="quando">—</span></p>
+
+  <div class="veredito">
+    <span class="selo rodando" id="selo">Verificando</span>
+    <b id="resumo">Varrendo o site, página por página…</b>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b id="k-paginas">—</b><span>Páginas</span></div>
+    <div class="kpi"><b id="k-wa">—</b><span>Links de WhatsApp</span></div>
+    <div class="kpi"><b id="k-probs">—</b><span>Problemas</span></div>
+  </div>
+
+  <h2>Página por página</h2>
+  <table>
+    <thead><tr><th>Endereço</th><th>HTTP</th><th>WA</th><th>Situação</th></tr></thead>
+    <tbody id="linhas"><tr><td colspan="4" style="color:var(--dim)">carregando…</td></tr></tbody>
+  </table>
+
+  <div id="bloco-problemas" style="display:none">
+    <h2>O que precisa ser corrigido</h2>
+    <ul class="lista" id="problemas"></ul>
+  </div>
+
+  <h2>Textos conferidos</h2>
+  <p class="nota">Todo link de WhatsApp do site precisa trazer um destes textos. Se não trouxer, a triagem ignora o lead.</p>
+  <div class="chips" id="marcadores"></div>
+
+  <div class="acoes">
+    <button id="rodar">Verificar de novo</button>
+    <button id="copiar">Copiar resultado</button>
+  </div>
+
+  <div class="rodape">
+    <p>Esta página verifica o <b>site</b>: endereços, tags de conversão, links de WhatsApp, textos reconhecidos pela triagem, âncoras, sitemap e páginas órfãs.</p>
+    <p style="margin-top:8px">Não verifica o <b>servidor de atendimento</b> nem a <b>conta de anúncios</b>. O servidor tem fiscal próprio, que roda no droplet com <code>bash fiscal-servidor.sh</code>. A conta de anúncios continua sendo olhada na mão.</p>
+    <p style="margin-top:8px">Nenhum dado de cliente passa por aqui — só as páginas públicas do site.</p>
+  </div>
+</div>
+
+<script>
+const elo = (id) => document.getElementById(id);
+let ultimo = null;
+
+async function rodar() {
+  elo('rodar').disabled = true;
+  elo('selo').className = 'selo rodando';
+  elo('selo').textContent = 'Verificando';
+  elo('resumo').textContent = 'Varrendo o site, página por página…';
+  elo('linhas').innerHTML = '<tr><td colspan="4" style="color:var(--dim)">carregando…</td></tr>';
+  elo('bloco-problemas').style.display = 'none';
+
+  let r;
+  try {
+    const src = await fetch('/fiscal/site.js?v=' + Date.now(), { cache: 'no-store' }).then((x) => x.text());
+    r = JSON.parse(await eval(src));
+  } catch (e) {
+    elo('selo').className = 'selo ruim';
+    elo('selo').textContent = 'Falhou';
+    elo('resumo').textContent = 'Não consegui rodar a verificação: ' + e.message;
+    elo('rodar').disabled = false;
+    return;
+  }
+
+  ultimo = r;
+  const aprovado = r.veredito.startsWith('APROVADO');
+  elo('selo').className = 'selo ' + (aprovado ? 'ok' : 'ruim');
+  elo('selo').textContent = aprovado ? 'Aprovado' : 'Reprovado';
+  elo('resumo').textContent = aprovado
+    ? 'Nada a corrigir nas ' + r.paginas_verificadas + ' páginas.'
+    : r.veredito.replace('REPROVADO: ', '') + ' para corrigir.';
+  elo('quando').textContent = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+
+  const linhas = r.detalhe.map((l) => {
+    const pg = l.slice(0, 56).trim();
+    const resto = l.slice(56).trim();
+    const partes = resto.split('|').map((s) => s.trim());
+    const http = partes[0] || '';
+    const wa = (partes[1] || '').replace('wa:', '');
+    const sit = partes.slice(2).join(' | ');
+    const bom = sit === 'ok';
+    return '<tr><td class="pg">' + pg + '</td><td>' + http + '</td><td>' + wa + '</td><td>' +
+      (bom ? '<span class="tag ok">ok</span>' : '<span class="prob">' + sit.replace(/^\[X\]\s*/, '') + '</span>') +
+      '</td></tr>';
+  });
+  elo('linhas').innerHTML = linhas.join('');
+
+  const totalWa = r.detalhe.reduce((s, l) => {
+    const m = l.match(/wa:(\d+)/); return s + (m ? parseInt(m[1], 10) : 0);
+  }, 0);
+  elo('k-paginas').textContent = r.paginas_verificadas;
+  elo('k-wa').textContent = totalWa;
+  const probs = Array.isArray(r.problemas) ? r.problemas : [];
+  elo('k-probs').textContent = probs.length;
+  elo('k-probs').style.color = probs.length ? 'var(--ruim)' : 'var(--ok)';
+
+  if (probs.length) {
+    elo('bloco-problemas').style.display = 'block';
+    elo('problemas').innerHTML = probs.map((p) => '<li>' + p + '</li>').join('');
+  }
+
+  elo('marcadores').innerHTML = (r.marcadores || []).map((m) => '<span class="chip">' + m + '</span>').join('')
+    || '<span class="chip">' + r.marcadores_conferidos + ' textos conferidos</span>';
+
+  elo('rodar').disabled = false;
+}
+
+elo('rodar').addEventListener('click', rodar);
+elo('copiar').addEventListener('click', async () => {
+  if (!ultimo) return;
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(ultimo, null, 1));
+    elo('copiar').textContent = 'Copiado';
+    setTimeout(() => { elo('copiar').textContent = 'Copiar resultado'; }, 1800);
+  } catch (e) { elo('copiar').textContent = 'Não consegui copiar'; }
+});
+rodar();
+</script>
+</body>
+</html>

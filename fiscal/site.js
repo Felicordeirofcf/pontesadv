@@ -150,6 +150,7 @@
     paginas_verificadas: paginas.size,
     detalhe: linhas,
     problemas: falhas.length ? falhas : 'nenhum',
-    marcadores_conferidos: MARCADORES.length
+    marcadores_conferidos: MARCADORES.length,
+    marcadores: MARCADORES
   }, null, 1);
 })()
